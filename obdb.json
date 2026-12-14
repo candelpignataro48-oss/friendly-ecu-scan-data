@@ -47861,6 +47861,14 @@
       "decimals": 2
      },
      {
+      "label": "Tensione seconda batteria",
+      "unit": "V",
+      "did": "41E8",
+      "formula": "(byte(0))/20+6",
+      "valid": "(byte(0))/20+6>=6 && (byte(0))/20+6<=18.75",
+      "decimals": 2
+     },
+     {
       "label": "Corrente a riposo",
       "unit": "A",
       "did": "4025",
@@ -47935,6 +47943,13 @@
       "extra": true
      },
      {
+      "label": "Temperatura gomma",
+      "unit": "°C",
+      "did": "280B",
+      "formula": "byte(6)-40",
+      "valid": "byte(6)-40<215 && byte(6)-40>=-40 && byte(6)-40<=215"
+     },
+     {
       "label": "Corrente seconda batteria",
       "unit": "A",
       "did": "423C",
@@ -48002,6 +48017,13 @@
      "valid": "byte(0)-40>=-40 && byte(0)-40<=215"
     },
     {
+     "label": "Temperatura aria nel collettore",
+     "unit": "°C",
+     "did": "03CA",
+     "formula": "byte(0)",
+     "valid": "byte(0)<=148.889"
+    },
+    {
      "label": "Temperatura olio cambio",
      "unit": "°C",
      "did": "1E1C",
@@ -48051,6 +48073,38 @@
      "extra": true
     },
     {
+     "label": "Battiti in testa cil. 1",
+     "unit": "",
+     "did": "05AC",
+     "formula": "byte(0)",
+     "valid": "byte(0)<=255",
+     "extra": true
+    },
+    {
+     "label": "Battiti in testa cil. 2",
+     "unit": "",
+     "did": "05AD",
+     "formula": "byte(0)",
+     "valid": "byte(0)<=255",
+     "extra": true
+    },
+    {
+     "label": "Battiti in testa cil. 3",
+     "unit": "",
+     "did": "05AE",
+     "formula": "byte(0)",
+     "valid": "byte(0)<=255",
+     "extra": true
+    },
+    {
+     "label": "Battiti in testa cil. 4",
+     "unit": "",
+     "did": "05AF",
+     "formula": "byte(0)",
+     "valid": "byte(0)<=255",
+     "extra": true
+    },
+    {
      "label": "Coppia massima del motore",
      "unit": "Nm",
      "did": "F463",
@@ -48067,6 +48121,14 @@
      "valid": "((s16(byte(0)*256+byte(1)))*781)/50000>=-511.8361 && ((s16(byte(0)*256+byte(1)))*781)/50000<=511.8205",
      "decimals": 1,
      "extra": true
+    },
+    {
+     "label": "Fasatura albero a camme aspirazione",
+     "unit": "°",
+     "did": "0318",
+     "formula": "(s16(byte(0)*256+byte(1)))/16",
+     "valid": "(s16(byte(0)*256+byte(1)))/16>=-2048 && (s16(byte(0)*256+byte(1)))/16<=2047.93",
+     "decimals": 1
     },
     {
      "label": "Pressione benzina bassa pressione",
@@ -48089,6 +48151,13 @@
      "label": "Temperatura carburante",
      "unit": "°C",
      "did": "0522",
+     "formula": "byte(0)-40",
+     "valid": "byte(0)-40>=-40 && byte(0)-40<=215"
+    },
+    {
+     "label": "Temperatura esterna",
+     "unit": "°C",
+     "did": "F446",
      "formula": "byte(0)-40",
      "valid": "byte(0)-40>=-40 && byte(0)-40<=215"
     },
@@ -48161,9 +48230,27 @@
      "decimals": 1
     },
     {
+     "label": "Comando pompa carburante",
+     "unit": "%",
+     "did": "0307",
+     "formula": "((byte(0)*256+byte(1))*25)/8192",
+     "valid": "((byte(0)*256+byte(1))*25)/8192<=100",
+     "decimals": 1,
+     "extra": true
+    },
+    {
      "label": "Comando variatore fase aspirazione",
      "unit": "%",
      "did": "0316",
+     "formula": "((byte(0)*256+byte(1))*25)/8192",
+     "valid": "((byte(0)*256+byte(1))*25)/8192<=100",
+     "decimals": 1,
+     "extra": true
+    },
+    {
+     "label": "Comando variatore fase scarico",
+     "unit": "%",
+     "did": "0317",
      "formula": "((byte(0)*256+byte(1))*25)/8192",
      "valid": "((byte(0)*256+byte(1))*25)/8192<=100",
      "decimals": 1,
@@ -48213,6 +48300,15 @@
      "extra": true
     },
     {
+     "label": "Pressione carburante (rail) richiesta",
+     "unit": "bar",
+     "did": "03DC",
+     "formula": "((byte(0)*256+byte(1))*10)*0.01",
+     "valid": "(byte(0)*256+byte(1))*10<=655350",
+     "decimals": 2,
+     "extra": true
+    },
+    {
      "label": "Pressione ingresso turbo",
      "unit": "bar",
      "did": "05BE",
@@ -48247,11 +48343,28 @@
      "extra": true
     },
     {
+     "label": "Ritardo anticipo per battito cil. 1",
+     "unit": "°",
+     "did": "03EC",
+     "formula": "(s16(byte(0)*256+byte(1)))/512",
+     "valid": "(s16(byte(0)*256+byte(1)))/512>=-64 && (s16(byte(0)*256+byte(1)))/512<=63.9",
+     "decimals": 1,
+     "extra": true
+    },
+    {
      "label": "Scostamento fasatura aspirazione",
      "unit": "°",
      "did": "031A",
      "formula": "(s16(byte(0)*256+byte(1)))/16",
      "valid": "(s16(byte(0)*256+byte(1)))/16>=-50 && (s16(byte(0)*256+byte(1)))/16<=50",
+     "decimals": 1
+    },
+    {
+     "label": "Slittamento convertitore di coppia",
+     "unit": "giri/min",
+     "did": "1E14",
+     "formula": "(s16(byte(0)*256+byte(1)))/4",
+     "valid": "(s16(byte(0)*256+byte(1)))/4>=-8192 && (s16(byte(0)*256+byte(1)))/4<=8191",
      "decimals": 1
     },
     {
@@ -48326,11 +48439,29 @@
      "extra": true
     },
     {
+     "label": "Tensione sensore pressione vapori carburante",
+     "unit": "V",
+     "did": "038E",
+     "formula": "(byte(0)*256+byte(1))/1000",
+     "valid": "(byte(0)*256+byte(1))/1000<=65.535",
+     "decimals": 2,
+     "extra": true
+    },
+    {
      "label": "Tensione sensore temperatura aria",
      "unit": "V",
      "did": "1279",
      "formula": "((byte(0)*256+byte(1))*5)/1023",
      "valid": "((byte(0)*256+byte(1))*5)/1023<=5",
+     "decimals": 2,
+     "extra": true
+    },
+    {
+     "label": "Tensione sensore temperatura aria sovralimentata",
+     "unit": "V",
+     "did": "0460",
+     "formula": "(s16(byte(0)*256+byte(1)))/1024",
+     "valid": "(s16(byte(0)*256+byte(1)))/1024<=5",
      "decimals": 2,
      "extra": true
     },
@@ -48344,6 +48475,14 @@
      "extra": true
     },
     {
+     "label": "Tensione sonda lambda a valle",
+     "unit": "V",
+     "did": "035F",
+     "formula": "(byte(0)*256+byte(1))/1024",
+     "valid": "(byte(0)*256+byte(1))/1024<=1",
+     "decimals": 2
+    },
+    {
      "label": "Fasatura albero a camme scarico richiesta",
      "unit": "°",
      "did": "03BB",
@@ -48351,6 +48490,14 @@
      "valid": "(s16(byte(0)*256+byte(1)))/16>=-2047 && (s16(byte(0)*256+byte(1)))/16<=2047",
      "decimals": 1,
      "extra": true
+    },
+    {
+     "label": "Frequenza debimetro",
+     "unit": "Hz",
+     "did": "033D",
+     "formula": "(byte(0)*256+byte(1))/4",
+     "valid": "(byte(0)*256+byte(1))/4<=16383",
+     "decimals": 1
     },
     {
      "label": "Mancate accensioni nell'ultimo ciclo",
@@ -48364,6 +48511,14 @@
      "label": "Giri albero uscita cambio",
      "unit": "giri/min",
      "did": "1E1B",
+     "formula": "(byte(0)*256+byte(1))/4",
+     "valid": "(byte(0)*256+byte(1))/4<=16383",
+     "decimals": 1
+    },
+    {
+     "label": "Giri turbina convertitore",
+     "unit": "giri/min",
+     "did": "1E13",
      "formula": "(byte(0)*256+byte(1))/4",
      "valid": "(byte(0)*256+byte(1))/4<=16383",
      "decimals": 1
@@ -48440,6 +48595,22 @@
       "decimals": 2
      },
      {
+      "label": "Tensione di dispersione lato negativo",
+      "unit": "V",
+      "did": "4804",
+      "formula": "(byte(0)*256+byte(1))/1000",
+      "valid": "(byte(0)*256+byte(1))/1000<=65.535",
+      "decimals": 2
+     },
+     {
+      "label": "Tensione di dispersione lato positivo",
+      "unit": "V",
+      "did": "4803",
+      "formula": "(byte(0)*256+byte(1))/1000",
+      "valid": "(byte(0)*256+byte(1))/1000<=65.535",
+      "decimals": 2
+     },
+     {
       "label": "Carica batteria mostrata sul quadro",
       "unit": "%",
       "did": "4845",
@@ -48453,6 +48624,13 @@
       "did": "4800",
       "formula": "byte(0)-50",
       "valid": "byte(0)-50<205 && byte(0)-50>=-50 && byte(0)-50<=205"
+     },
+     {
+      "label": "Temperatura liquido ingresso batteria di trazione",
+      "unit": "°C",
+      "did": "4846",
+      "formula": "byte(0)-50",
+      "valid": "byte(0)-50>=-50 && byte(0)-50<=205"
      },
      {
       "label": "Differenza di carica tra moduli",
@@ -48491,6 +48669,15 @@
       "formula": "((byte(0)*256+byte(1))*720)/200",
       "valid": "((byte(0)*256+byte(1))*720)/200<=235926",
       "decimals": 1
+     },
+     {
+      "label": "Potenza di scarica massima ammessa",
+      "unit": "kW",
+      "did": "4815",
+      "formula": "(byte(0)*25)/100",
+      "valid": "(byte(0)*25)/100<=63.75",
+      "decimals": 2,
+      "extra": true
      },
      {
       "label": "Temperatura abitacolo",
@@ -55230,10 +55417,12 @@
   },
   {
    "brand": "Hyundai",
-   "model": "Ioniq",
+   "model": "Ioniq Electric",
    "ecu": {
     "name": "Scatola fusibili (IGPM)",
     "address": "770",
+    "tx": "770",
+    "rx": "778",
     "params": [
      {
       "label": "Cintura post. DX allacciata",
@@ -55294,13 +55483,37 @@
        "1": "Sì"
       },
       "extra": true
-     },
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Hyundai",
+   "model": "Ioniq Plug-in",
+   "ecu": {
+    "name": "Scatola fusibili (IGPM)",
+    "address": "770",
+    "tx": "770",
+    "rx": "778",
+    "params": [
      {
       "label": "Bagagliaio aperto",
       "unit": "",
       "did": "BC03",
       "formula": "floor(byte(4)/128)",
       "valid": "floor(byte(4)/128)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "Lunotto termico acceso",
+      "unit": "",
+      "did": "BC07",
+      "formula": "(byte(5)-floor(byte(5)/2)*2)",
+      "valid": "(byte(5)-floor(byte(5)/2)*2)<=1",
       "values": {
        "0": "No",
        "1": "Sì"
@@ -55354,18 +55567,30 @@
        "1": "Sì"
       },
       "extra": true
+     },
+     {
+      "label": "Retromarcia inserita",
+      "unit": "",
+      "did": "BC04",
+      "formula": "(floor(byte(4)/16)-floor(byte(4)/32)*2)",
+      "valid": "(floor(byte(4)/16)-floor(byte(4)/32)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
      }
-    ],
-    "tx": "770",
-    "rx": "778"
+    ]
    }
   },
   {
    "brand": "Hyundai",
-   "model": "Ioniq",
+   "model": "Ioniq Electric",
    "ecu": {
     "name": "Body Computer",
     "address": "7A0",
+    "tx": "7A0",
+    "rx": "7A8",
     "params": [
      {
       "label": "Pressione gomma ant. DX",
@@ -55398,7 +55623,19 @@
       "formula": "((byte(16))/5)*0.0689476",
       "valid": "(byte(16))/5<=51",
       "decimals": 2
-     },
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Hyundai",
+   "model": "Ioniq Plug-in",
+   "ecu": {
+    "name": "Body Computer",
+    "address": "7A0",
+    "tx": "7A0",
+    "rx": "7A8",
+    "params": [
      {
       "label": "Volante riscaldato acceso",
       "unit": "",
@@ -55410,18 +55647,26 @@
        "1": "Sì"
       },
       "extra": true
+     },
+     {
+      "label": "Pressione gomma ant. SX",
+      "unit": "bar",
+      "did": "C00B",
+      "formula": "((byte(4))/5)*0.0689476",
+      "valid": "(byte(4))/5<=51",
+      "decimals": 2
      }
-    ],
-    "tx": "7A0",
-    "rx": "7A8"
+    ]
    }
   },
   {
    "brand": "Hyundai",
-   "model": "Ioniq",
+   "model": "Ioniq Electric",
    "ecu": {
     "name": "Climatizzatore",
     "address": "7B3",
+    "tx": "7B3",
+    "rx": "7BB",
     "params": [
      {
       "label": "Temperatura evaporatore",
@@ -55473,17 +55718,17 @@
       "decimals": 1,
       "extra": true
      }
-    ],
-    "tx": "7B3",
-    "rx": "7BB"
+    ]
    }
   },
   {
    "brand": "Hyundai",
-   "model": "Ioniq",
+   "model": "Ioniq Electric",
    "ecu": {
     "name": "Servosterzo",
     "address": "7D4",
+    "tx": "7D4",
+    "rx": "7DC",
     "params": [
      {
       "label": "Corrente servosterzo",
@@ -55501,14 +55746,12 @@
       "valid": "(s16(byte(7)*256+byte(8)))/10>=-3276.8 && (s16(byte(7)*256+byte(8)))/10<=3276.7",
       "decimals": 1
      }
-    ],
-    "tx": "7D4",
-    "rx": "7DC"
+    ]
    }
   },
   {
    "brand": "Hyundai",
-   "model": "Ioniq",
+   "model": "Ioniq Electric",
    "engineParams": [
     {
      "label": "Carica batteria 12 V",
@@ -55570,6 +55813,15 @@
      "extra": true
     },
     {
+     "label": "Ritardo anticipo per battito cil. 1",
+     "unit": "°",
+     "did": "E00A",
+     "formula": "(s8(byte(12)))/5",
+     "valid": "(s8(byte(12)))/5>=-25 && (s8(byte(12)))/5<=25",
+     "decimals": 1,
+     "extra": true
+    },
+    {
      "label": "Tensione batteria all'accensione",
      "unit": "V",
      "did": "E001",
@@ -55577,7 +55829,13 @@
      "valid": "(byte(5)*17.37)/255<=17.37",
      "decimals": 2,
      "extra": true
-    },
+    }
+   ]
+  },
+  {
+   "brand": "Hyundai",
+   "model": "Ioniq Plug-in",
+   "engineParams": [
     {
      "label": "Fasatura albero a camme aspirazione",
      "unit": "°",
@@ -55709,15 +55967,41 @@
      "valid": "byte(24)*0.75-191.25>=-191.25 && byte(24)*0.75-191.25<=0",
      "decimals": 1,
      "extra": true
+    },
+    {
+     "label": "Tensione batteria 12 V",
+     "unit": "V",
+     "did": "E001",
+     "formula": "(byte(4)*17.37)/255",
+     "valid": "(byte(4)*17.37)/255>0 && (byte(4)*17.37)/255<=17.37",
+     "decimals": 2
+    },
+    {
+     "label": "Tensione batteria all'accensione",
+     "unit": "V",
+     "did": "E001",
+     "formula": "(byte(5)*17.37)/255",
+     "valid": "(byte(5)*17.37)/255>0 && (byte(5)*17.37)/255<=17.37",
+     "decimals": 2,
+     "extra": true
+    },
+    {
+     "label": "Carica batteria 12 V",
+     "unit": "%",
+     "did": "E001",
+     "formula": "byte(6)",
+     "valid": "byte(6)<255 && byte(6)<=255"
     }
    ]
   },
   {
    "brand": "Hyundai",
-   "model": "Ioniq",
+   "model": "Ioniq Electric",
    "ecu": {
     "name": "Cambio",
     "address": "7E1",
+    "tx": "7E1",
+    "rx": "7E9",
     "params": [
      {
       "label": "Marcia successiva",
@@ -55756,7 +56040,19 @@
        "7": "7",
        "8": "8"
       }
-     },
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Hyundai",
+   "model": "Ioniq Plug-in",
+   "ecu": {
+    "name": "Cambio",
+    "address": "7E1",
+    "tx": "7E1",
+    "rx": "7E9",
+    "params": [
      {
       "label": "Pressione frizione 1 (sensore A)",
       "unit": "bar",
@@ -55767,23 +56063,61 @@
       "extra": true
      },
      {
+      "label": "Temperatura frizione 1",
+      "unit": "°C",
+      "did": "01A4",
+      "formula": "(byte(29)*256+byte(30))*2-40",
+      "valid": "(byte(29)*256+byte(30))*2-40>=-40 && (byte(29)*256+byte(30))*2-40<=300"
+     },
+     {
+      "label": "Temperatura frizione 2",
+      "unit": "°C",
+      "did": "01A4",
+      "formula": "(byte(31)*256+byte(32))*2-40",
+      "valid": "(byte(31)*256+byte(32))*2-40>=-40 && (byte(31)*256+byte(32))*2-40<=300"
+     },
+     {
       "label": "Temperatura olio cambio",
       "unit": "°C",
       "did": "01A5",
       "formula": "byte(6)-40",
       "valid": "byte(6)-40>=-40 && byte(6)-40<=215"
+     },
+     {
+      "label": "Marcia inserita",
+      "unit": "",
+      "did": "01A4",
+      "formula": "(byte(23)-floor(byte(23)/16)*16)",
+      "values": {
+       "1": "1",
+       "2": "2",
+       "3": "3",
+       "4": "4",
+       "5": "5",
+       "6": "6",
+       "7": "7",
+       "8": "8"
+      }
+     },
+     {
+      "label": "Marcia successiva",
+      "unit": "",
+      "did": "01A4",
+      "formula": "(byte(24)-floor(byte(24)/16)*16)",
+      "valid": "(byte(24)-floor(byte(24)/16)*16)<=15 && (byte(24)-floor(byte(24)/16)*16)>=1 && (byte(24)-floor(byte(24)/16)*16)<=10",
+      "extra": true
      }
-    ],
-    "tx": "7E1",
-    "rx": "7E9"
+    ]
    }
   },
   {
    "brand": "Hyundai",
-   "model": "Ioniq",
+   "model": "Ioniq Electric",
    "ecu": {
     "name": "Batteria di trazione (BMS)",
     "address": "7E4",
+    "tx": "7E4",
+    "rx": "7EC",
     "params": [
      {
       "label": "Tensione modulo 1",
@@ -56747,9 +57081,7 @@
       "valid": "s8(byte(24))>=-128 && s8(byte(24))<=127",
       "extra": true
      }
-    ],
-    "tx": "7E4",
-    "rx": "7EC"
+    ]
    }
   },
   {
@@ -89755,12 +90087,37 @@
       "decimals": 1
      },
      {
+      "label": "Temperatura bocchetta passeggero",
+      "unit": "°C",
+      "did": "0101",
+      "formula": "(byte(8))/2-40",
+      "valid": "(byte(8))/2-40>=-40 && (byte(8))/2-40<=87.5",
+      "decimals": 1
+     },
+     {
+      "label": "Temperatura bocchetta piedi passeggero",
+      "unit": "°C",
+      "did": "0101",
+      "formula": "(byte(9))/2-40",
+      "valid": "(byte(9))/2-40>=-40 && (byte(9))/2-40<=87.5",
+      "decimals": 1
+     },
+     {
       "label": "Temperatura esterna",
       "unit": "°C",
       "did": "0100",
       "formula": "(byte(6))/2-40",
       "valid": "(byte(6))/2-40>=-40 && (byte(6))/2-40<=80",
       "decimals": 1
+     },
+     {
+      "label": "Temperatura inverter",
+      "unit": "°C",
+      "did": "0102",
+      "formula": "(byte(12))/2-40",
+      "valid": "(byte(12))/2-40>=-40 && (byte(12))/2-40<=87.5",
+      "decimals": 1,
+      "extra": true
      },
      {
       "label": "Velocità veicolo",
@@ -89889,6 +90246,14 @@
      "formula": "byte(54)*256+byte(55)",
      "valid": "byte(54)*256+byte(55)<=65535",
      "slow": true
+    },
+    {
+     "label": "Livello carburante",
+     "unit": "L",
+     "did": "E007",
+     "formula": "(byte(15)*256+byte(14))/10",
+     "valid": "(byte(15)*256+byte(14))/10<=6553",
+     "decimals": 1
     },
     {
      "label": "Mancate accensioni (emissioni) cil. 1",
@@ -90084,6 +90449,14 @@
      "extra": true
     },
     {
+     "label": "Pressione benzina bassa pressione",
+     "unit": "bar",
+     "did": "E006",
+     "formula": "((byte(45)*256+byte(44))/10)*0.01",
+     "valid": "(byte(45)*256+byte(44))/10<=6553",
+     "decimals": 2
+    },
+    {
      "label": "Mancate accensioni dannose per il catalizzatore",
      "unit": "",
      "did": "E00D",
@@ -90098,6 +90471,14 @@
      "formula": "byte(55)*256+byte(54)",
      "valid": "byte(55)*256+byte(54)<=65535",
      "extra": true
+    },
+    {
+     "label": "Ore di funzionamento motore",
+     "unit": "min",
+     "did": "E00E",
+     "formula": "(byte(11)*256+byte(10))*6",
+     "valid": "(byte(11)*256+byte(10))*6<=393210",
+     "slow": true
     }
    ]
   },
@@ -90232,6 +90613,20 @@
       "valid": "byte(57)*256+byte(58)<=65535"
      },
      {
+      "label": "Ricariche normali",
+      "unit": "",
+      "did": "0111",
+      "formula": "byte(4)*16777216+byte(5)*65536+byte(6)*256+byte(7)",
+      "valid": "byte(4)*16777216+byte(5)*65536+byte(6)*256+byte(7)<=4294967295"
+     },
+     {
+      "label": "Ricariche rapide",
+      "unit": "",
+      "did": "0111",
+      "formula": "byte(8)*16777216+byte(9)*65536+byte(10)*256+byte(11)",
+      "valid": "byte(8)*16777216+byte(9)*65536+byte(10)*256+byte(11)<=4294967295"
+     },
+     {
       "label": "Salute batteria di trazione",
       "unit": "%",
       "did": "0105",
@@ -90275,11 +90670,92 @@
       "extra": true
      },
      {
+      "label": "Tensione modulo 106",
+      "unit": "V",
+      "did": "010A",
+      "formula": "(byte(13))/50",
+      "valid": "(byte(13))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 107",
+      "unit": "V",
+      "did": "010A",
+      "formula": "(byte(14))/50",
+      "valid": "(byte(14))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 108",
+      "unit": "V",
+      "did": "010A",
+      "formula": "(byte(15))/50",
+      "valid": "(byte(15))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 109",
+      "unit": "V",
+      "did": "010A",
+      "formula": "(byte(16))/50",
+      "valid": "(byte(16))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
       "label": "Tensione modulo 11",
       "unit": "V",
       "did": "0102",
       "formula": "(byte(14))/50",
       "valid": "(byte(14))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 110",
+      "unit": "V",
+      "did": "010A",
+      "formula": "(byte(17))/50",
+      "valid": "(byte(17))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 111",
+      "unit": "V",
+      "did": "010A",
+      "formula": "(byte(18))/50",
+      "valid": "(byte(18))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 116",
+      "unit": "V",
+      "did": "010A",
+      "formula": "(byte(23))/50",
+      "valid": "(byte(23))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 117",
+      "unit": "V",
+      "did": "010A",
+      "formula": "(byte(24))/50",
+      "valid": "(byte(24))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 118",
+      "unit": "V",
+      "did": "010A",
+      "formula": "(byte(25))/50",
+      "valid": "(byte(25))/50<=5.1",
       "decimals": 2,
       "extra": true
      },
@@ -90293,6 +90769,15 @@
       "extra": true
      },
      {
+      "label": "Tensione modulo 129",
+      "unit": "V",
+      "did": "010B",
+      "formula": "(byte(4))/50",
+      "valid": "(byte(4))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
       "label": "Tensione modulo 13",
       "unit": "V",
       "did": "0102",
@@ -90302,11 +90787,29 @@
       "extra": true
      },
      {
+      "label": "Tensione modulo 133",
+      "unit": "V",
+      "did": "010B",
+      "formula": "(byte(8))/50",
+      "valid": "(byte(8))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
       "label": "Tensione modulo 14",
       "unit": "V",
       "did": "0102",
       "formula": "(byte(17))/50",
       "valid": "(byte(17))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 145",
+      "unit": "V",
+      "did": "010B",
+      "formula": "(byte(20))/50",
+      "valid": "(byte(20))/50<=5.1",
       "decimals": 2,
       "extra": true
      },
@@ -91176,6 +91679,20 @@
       "did": "0101",
       "formula": "s8(byte(15))",
       "valid": "s8(byte(15))>=-127 && s8(byte(15))<=127"
+     },
+     {
+      "label": "Temperatura batteria ai teleruttori",
+      "unit": "°C",
+      "did": "0106",
+      "formula": "s8(byte(20))*2",
+      "valid": "s8(byte(20))*2>=-256 && s8(byte(20))*2<=254"
+     },
+     {
+      "label": "Temperatura batteria all'ingresso raffreddamento",
+      "unit": "°C",
+      "did": "0106",
+      "formula": "s8(byte(4))",
+      "valid": "s8(byte(4))>=-128 && s8(byte(4))<=127"
      },
      {
       "label": "Temperatura modulo 1",
@@ -191937,6 +192454,14 @@
       "decimals": 1
      },
      {
+      "label": "Tensione in ingresso inverter",
+      "unit": "V",
+      "did": "481D",
+      "formula": "(s16(byte(0)*256+byte(1)))/10",
+      "valid": "(s16(byte(0)*256+byte(1)))/10>=-400 && (s16(byte(0)*256+byte(1)))/10<=400",
+      "decimals": 2
+     },
+     {
       "label": "Temperatura avvolgimento generatore",
       "unit": "°C",
       "did": "4820",
@@ -191951,6 +192476,134 @@
       "formula": "(((s16(byte(0)*256+byte(1)))*9)/5+32)*0.5555555555555556-17.77777777777778",
       "valid": "((s16(byte(0)*256+byte(1)))*9)/5+32>=-58950 && ((s16(byte(0)*256+byte(1)))*9)/5+32<=59012",
       "decimals": 1
+     },
+     {
+      "label": "Temperatura inverter",
+      "unit": "°C",
+      "did": "4824",
+      "formula": "s16(byte(0)*256+byte(1))",
+      "valid": "s16(byte(0)*256+byte(1))>=-40 && s16(byte(0)*256+byte(1))<=300"
+     },
+     {
+      "label": "Coppia motore elettrico",
+      "unit": "Nm",
+      "did": "481C",
+      "formula": "(s16(byte(0)*256+byte(1)))/10",
+      "valid": "(s16(byte(0)*256+byte(1)))/10>=-200 && (s16(byte(0)*256+byte(1)))/10<=200",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Giri motore elettrico",
+      "unit": "giri/min",
+      "did": "1E2C",
+      "formula": "s16(byte(0)*256+byte(1))",
+      "valid": "s16(byte(0)*256+byte(1))>=-6000 && s16(byte(0)*256+byte(1))<=12000"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Ford",
+   "model": "Mondeo Mk5",
+   "ecu": {
+    "name": "Quadro Strumenti",
+    "address": "720",
+    "tx": "720",
+    "rx": "728",
+    "params": [
+     {
+      "label": "Km del quadro strumenti",
+      "unit": "km",
+      "did": "404C",
+      "formula": "(byte(0)*65536+byte(1)*256+byte(2))/10",
+      "valid": "(byte(0)*65536+byte(1)*256+byte(2))/10<=1677721",
+      "decimals": 1,
+      "extra": true
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Ford",
+   "model": "Mondeo Mk5",
+   "ecu": {
+    "name": "Convertitore DC/DC",
+    "address": "746",
+    "tx": "746",
+    "rx": "74E",
+    "fuels": [
+     "ibrida",
+     "mild hybrid",
+     "plug-in hybrid"
+    ],
+    "params": [
+     {
+      "label": "Convertitore DC/DC: corrente in uscita",
+      "unit": "A",
+      "did": "4836",
+      "formula": "byte(0)",
+      "valid": "byte(0)<=255",
+      "extra": true
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Ford",
+   "model": "Mondeo Mk5",
+   "ecu": {
+    "name": "Centralina [7C7]",
+    "address": "7C7",
+    "tx": "7C7",
+    "rx": "7CF",
+    "params": [
+     {
+      "label": "Corrente compressore clima",
+      "unit": "A",
+      "did": "99AB",
+      "formula": "((s16(byte(0)*256+byte(1)))*100)/32767",
+      "valid": "((s16(byte(0)*256+byte(1)))*100)/32767>=-100 && ((s16(byte(0)*256+byte(1)))*100)/32767<=100",
+      "decimals": 1
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Ford",
+   "model": "Mondeo Mk5",
+   "ecu": {
+    "name": "SYNC / Infotainment",
+    "address": "7D0",
+    "tx": "7D0",
+    "rx": "7D8",
+    "params": [
+     {
+      "label": "Velocità (navigatore)",
+      "unit": "km/h",
+      "did": "8012",
+      "formula": "((byte(11)*256+byte(12))*18)/5",
+      "valid": "((byte(11)*256+byte(12))*18)/5<406.7 && ((byte(11)*256+byte(12))*18)/5<=235926",
+      "decimals": 1
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Ford",
+   "model": "Mondeo Mk5",
+   "ecu": {
+    "name": "Centralina [7E2]",
+    "address": "7E2",
+    "tx": "7E2",
+    "rx": "7EA",
+    "params": [
+     {
+      "label": "Temperatura abitacolo",
+      "unit": "°C",
+      "did": "DD04",
+      "formula": "byte(0)-40",
+      "valid": "byte(0)-40>=-40 && byte(0)-40<=215"
      }
     ]
    }
@@ -207240,6 +207893,105 @@
       "did": "3203",
       "formula": "(byte(0)*256+byte(1))/2",
       "valid": "(byte(0)*256+byte(1))/2<=32767.5",
+      "decimals": 2
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Renault",
+   "model": "Renault 5 E-Tech",
+   "ecu": {
+    "name": "Batteria di trazione (LBC)",
+    "address": "DB",
+    "params": [
+     {
+      "label": "Carica batteria di trazione",
+      "unit": "%",
+      "did": "9001",
+      "formula": "(byte(0)*256+byte(1))/100-3",
+      "valid": "(byte(0)*256+byte(1))/100-3>=-3 && (byte(0)*256+byte(1))/100-3<=652",
+      "decimals": 1
+     },
+     {
+      "label": "Cella con tensione più alta",
+      "unit": "",
+      "did": "9008",
+      "formula": "byte(0)+1",
+      "valid": "byte(0)+1<=256"
+     },
+     {
+      "label": "Cella con tensione più bassa",
+      "unit": "",
+      "did": "900A",
+      "formula": "byte(0)+1",
+      "valid": "byte(0)+1<=256"
+     },
+     {
+      "label": "Surriscaldamento batteria di trazione",
+      "unit": "",
+      "did": "9216",
+      "formula": "floor(byte(0)/128)",
+      "valid": "floor(byte(0)/128)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "Temperatura liquido ingresso batteria di trazione",
+      "unit": "°C",
+      "did": "91CD",
+      "formula": "(byte(0)*256+byte(1))/16-40",
+      "valid": "(byte(0)*256+byte(1))/16-40>=-40 && (byte(0)*256+byte(1))/16-40<=4055",
+      "decimals": 1
+     },
+     {
+      "label": "Temperatura minima batteria di trazione",
+      "unit": "°C",
+      "did": "9013",
+      "formula": "(byte(0)*256+byte(1))/16-40",
+      "valid": "(byte(0)*256+byte(1))/16-40>=-40 && (byte(0)*256+byte(1))/16-40<=4055",
+      "decimals": 1
+     },
+     {
+      "label": "Temperatura vano batteria di trazione",
+      "unit": "°C",
+      "did": "9012",
+      "formula": "(byte(0)*256+byte(1))/16-40",
+      "valid": "(byte(0)*256+byte(1))/16-40>=-40 && (byte(0)*256+byte(1))/16-40<=4055",
+      "decimals": 1
+     },
+     {
+      "label": "Tempo totale dalla prima accensione",
+      "unit": "min",
+      "did": "9261",
+      "formula": "byte(0)*65536+byte(1)*256+byte(2)",
+      "valid": "byte(0)*65536+byte(1)*256+byte(2)<=16777215"
+     },
+     {
+      "label": "Tensione alimentazione centralina",
+      "unit": "V",
+      "did": "9011",
+      "formula": "(byte(0)*256+byte(1))*0.000976563",
+      "valid": "(byte(0)*256+byte(1))*0.000976563<=63.99",
+      "decimals": 2
+     },
+     {
+      "label": "Tensione massima celle",
+      "unit": "V",
+      "did": "9007",
+      "formula": "(byte(0)*256+byte(1))*0.000976563",
+      "valid": "(byte(0)*256+byte(1))*0.000976563<=63.99",
+      "decimals": 2
+     },
+     {
+      "label": "Tensione minima celle",
+      "unit": "V",
+      "did": "9009",
+      "formula": "(byte(0)*256+byte(1))*0.000976563",
+      "valid": "(byte(0)*256+byte(1))*0.000976563<=63.99",
       "decimals": 2
      }
     ]
@@ -227502,6 +228254,86 @@
   },
   {
    "brand": "Kia",
+   "model": "Sportage (V)",
+   "ecu": {
+    "name": "Motore elettrico (MCU)",
+    "address": "7E3",
+    "tx": "7E3",
+    "rx": "7EB",
+    "params": [
+     {
+      "label": "Coppia motore elettrico",
+      "unit": "Nm",
+      "did": "E002",
+      "formula": "(s16(byte(9)*256+byte(8)))/10",
+      "valid": "(s16(byte(9)*256+byte(8)))/10>=-3276 && (s16(byte(9)*256+byte(8)))/10<=3276",
+      "decimals": 1
+     },
+     {
+      "label": "Coppia motore elettrico richiesta",
+      "unit": "Nm",
+      "did": "E002",
+      "formula": "(s16(byte(7)*256+byte(6)))/10",
+      "valid": "(s16(byte(7)*256+byte(6)))/10>=-3276 && (s16(byte(7)*256+byte(6)))/10<=3276",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Corrente pompa acqua elettrica",
+      "unit": "A",
+      "did": "E009",
+      "formula": "(byte(7))/10",
+      "valid": "(byte(7))/10<=25.5",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Giri motore elettrico",
+      "unit": "giri/min",
+      "did": "E002",
+      "formula": "s16(byte(5)*256+byte(4))",
+      "valid": "s16(byte(5)*256+byte(4))>=-32768 && s16(byte(5)*256+byte(4))<=32767"
+     },
+     {
+      "label": "Giri pompa acqua elettrica",
+      "unit": "giri/min",
+      "did": "E009",
+      "formula": "byte(12)*24",
+      "valid": "byte(12)*24<=6120",
+      "extra": true
+     },
+     {
+      "label": "Temperatura motore elettrico",
+      "unit": "°C",
+      "did": "E002",
+      "formula": "(s16(byte(13)*256+byte(12)))/100",
+      "valid": "(s16(byte(13)*256+byte(12)))/100>=-327 && (s16(byte(13)*256+byte(12)))/100<=327",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Tensione di alimentazione",
+      "unit": "V",
+      "did": "E001",
+      "formula": "((byte(16)*256+byte(15))*10)/10000",
+      "valid": "((byte(16)*256+byte(15))*10)/10000<=65.535",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione pompa acqua elettrica",
+      "unit": "V",
+      "did": "E009",
+      "formula": "(byte(8))/10",
+      "valid": "(byte(8))/10<=25.5",
+      "decimals": 2,
+      "extra": true
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Kia",
    "model": "Stinger",
    "ecu": {
     "name": "Centralina [740]",
@@ -228116,6 +228948,363 @@
        "1": "Sì"
       },
       "extra": true
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Toyota",
+   "model": "GR Yaris",
+   "ecu": {
+    "name": "Motore: dati del costruttore (2)",
+    "address": "700",
+    "tx": "700",
+    "rx": "708",
+    "params": [
+     {
+      "label": "Comando alternatore",
+      "unit": "%",
+      "did": "15FA",
+      "formula": "(byte(0)*256+byte(1))/164",
+      "valid": "(byte(0)*256+byte(1))/164<=399",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Comando variatore fase scarico",
+      "unit": "%",
+      "did": "1062",
+      "formula": "((byte(0)*256+byte(1))*400)/65535",
+      "valid": "((byte(0)*256+byte(1))*400)/65535<=400",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Corrente batteria 12 V",
+      "unit": "A",
+      "did": "15F7",
+      "formula": "((byte(0)*256+byte(1))*49)/12850-125",
+      "valid": "((byte(0)*256+byte(1))*49)/12850-125>=-125 && ((byte(0)*256+byte(1))*49)/12850-125<=124.9",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Fasatura aspirazione bancata 1",
+      "unit": "°",
+      "did": "1087",
+      "formula": "((byte(0)*256+byte(1))*639.9)/65535",
+      "valid": "((byte(0)*256+byte(1))*639.9)/65535<=639.9",
+      "decimals": 1
+     },
+     {
+      "label": "Fasatura aspirazione richiesta bancata 1",
+      "unit": "°",
+      "did": "106F",
+      "formula": "((byte(0)*256+byte(1))*639.9)/65535",
+      "valid": "((byte(0)*256+byte(1))*639.9)/65535<=639.9",
+      "decimals": 1
+     },
+     {
+      "label": "Fasatura scarico bancata 1",
+      "unit": "°",
+      "did": "1088",
+      "formula": "((byte(0)*256+byte(1))*639.9)/65535",
+      "valid": "((byte(0)*256+byte(1))*639.9)/65535<=639.9",
+      "decimals": 1
+     },
+     {
+      "label": "Fasatura scarico richiesta bancata 1",
+      "unit": "°",
+      "did": "1071",
+      "formula": "((byte(0)*256+byte(1))*639.9)/65535",
+      "valid": "((byte(0)*256+byte(1))*639.9)/65535<=639.9",
+      "decimals": 1
+     },
+     {
+      "label": "Filtro antiparticolato: pressione differenziale",
+      "unit": "kPa",
+      "did": "1F7A",
+      "formula": "(s16(byte(1)*256+byte(2)))/100",
+      "valid": "(s16(byte(1)*256+byte(2)))/100>=-327.68 && (s16(byte(1)*256+byte(2)))/100<=327.67",
+      "decimals": 1
+     },
+     {
+      "label": "Km dallo stacco della batteria",
+      "unit": "km",
+      "did": "106C",
+      "formula": "byte(0)*256+byte(1)",
+      "valid": "byte(0)*256+byte(1)<=65535",
+      "slow": true,
+      "extra": true
+     },
+     {
+      "label": "Mancate accensioni totali",
+      "unit": "",
+      "did": "10A5",
+      "formula": "byte(0)",
+      "valid": "byte(0)<=255",
+      "extra": true
+     },
+     {
+      "label": "Ore di funzionamento motore",
+      "unit": "h",
+      "did": "15E8",
+      "formula": "byte(10)*256+byte(11)",
+      "valid": "byte(10)*256+byte(11)<=65535",
+      "slow": true,
+      "extra": true
+     },
+     {
+      "label": "Pressione benzina alta pressione",
+      "unit": "bar",
+      "did": "1F6D",
+      "formula": "((byte(3)*256+byte(4))*10)*0.01",
+      "valid": "(byte(3)*256+byte(4))*10<=655350",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Pressione benzina bassa pressione",
+      "unit": "bar",
+      "did": "1F6D",
+      "formula": "((byte(8)*256+byte(9))*10)*0.01",
+      "valid": "(byte(8)*256+byte(9))*10<=655350",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Pressione olio motore",
+      "unit": "kPa",
+      "did": "1074",
+      "formula": "((byte(0)*256+byte(1))*10)/128",
+      "valid": "((byte(0)*256+byte(1))*10)/128<=1000",
+      "decimals": 1
+     },
+     {
+      "label": "Temperatura batteria 12 V",
+      "unit": "°C",
+      "did": "15F8",
+      "formula": "(byte(0)*256+byte(1))/10-40",
+      "valid": "(byte(0)*256+byte(1))/10-40>=-40 && (byte(0)*256+byte(1))/10-40<=6513.5",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Temperatura centralina",
+      "unit": "°C",
+      "did": "105E",
+      "formula": "byte(0)-40",
+      "valid": "byte(0)-40>=-40 && byte(0)-40<=215",
+      "extra": true
+     },
+     {
+      "label": "Temperatura esterna",
+      "unit": "°C",
+      "did": "1F46",
+      "formula": "byte(0)-40",
+      "valid": "byte(0)-40>=-40 && byte(0)-40<=215"
+     },
+     {
+      "label": "Temperatura liquido all'avviamento",
+      "unit": "°C",
+      "did": "1041",
+      "formula": "(byte(0)*62.5)/100-40",
+      "valid": "(byte(0)*62.5)/100-40>=-40 && (byte(0)*62.5)/100-40<=119.375",
+      "decimals": 1
+     },
+     {
+      "label": "Temperatura olio cambio",
+      "unit": "°C",
+      "did": "1638",
+      "formula": "byte(0)-40",
+      "valid": "byte(0)-40>=-40 && byte(0)-40<=215"
+     },
+     {
+      "label": "Tensione batteria 12 V",
+      "unit": "V",
+      "did": "1002",
+      "formula": "((byte(0)*256+byte(1))*12.207)/10000",
+      "valid": "((byte(0)*256+byte(1))*12.207)/10000<=79",
+      "decimals": 2
+     },
+     {
+      "label": "Tensione batteria 12 V (sensore batteria)",
+      "unit": "V",
+      "did": "15EE",
+      "formula": "((byte(0)*256+byte(1))*13333)/10922500",
+      "valid": "((byte(0)*256+byte(1))*13333)/10922500<=79.9979",
+      "decimals": 2
+     },
+     {
+      "label": "Ventola radiatore",
+      "unit": "%",
+      "did": "1046",
+      "formula": "(byte(0)*127.5)/255",
+      "valid": "(byte(0)*127.5)/255<=127.5",
+      "decimals": 1,
+      "extra": true
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Toyota",
+   "model": "GR Yaris",
+   "ecu": {
+    "name": "ABS / VSC",
+    "address": "7B0",
+    "tx": "7B0",
+    "rx": "7B8",
+    "params": [
+     {
+      "label": "Temperatura sensore pompa freni",
+      "unit": "°C",
+      "did": "1006",
+      "formula": "byte(0)-80",
+      "valid": "byte(0)-80>=-20 && byte(0)-80<=100"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Toyota",
+   "model": "GR Yaris",
+   "ecu": {
+    "name": "Trazione integrale",
+    "address": "7B1",
+    "tx": "7B1",
+    "rx": "7B9",
+    "params": [
+     {
+      "label": "Angolo volante",
+      "unit": "°",
+      "did": "1009",
+      "formula": "(byte(6)*256+byte(7))/10-3276.8",
+      "valid": "(byte(6)*256+byte(7))/10-3276.8>=-20 && (byte(6)*256+byte(7))/10-3276.8<=150",
+      "decimals": 1
+     },
+     {
+      "label": "Coppia motore effettiva",
+      "unit": "Nm",
+      "did": "1009",
+      "formula": "(s16(byte(4)*256+byte(5)))/32",
+      "valid": "(s16(byte(4)*256+byte(5)))/32>=-20 && (s16(byte(4)*256+byte(5)))/32<=150",
+      "decimals": 1
+     },
+     {
+      "label": "Velocità ruota ant. DX",
+      "unit": "km/h",
+      "did": "1003",
+      "formula": "(byte(0)*326)/255",
+      "valid": "(byte(0)*326)/255<=150",
+      "decimals": 1
+     },
+     {
+      "label": "Velocità ruota ant. SX",
+      "unit": "km/h",
+      "did": "1003",
+      "formula": "(byte(1)*326)/255",
+      "valid": "(byte(1)*326)/255<=150",
+      "decimals": 1
+     },
+     {
+      "label": "Velocità ruota post. DX",
+      "unit": "km/h",
+      "did": "1003",
+      "formula": "(byte(2)*326)/255",
+      "valid": "(byte(2)*326)/255<=150",
+      "decimals": 1
+     },
+     {
+      "label": "Velocità ruota post. SX",
+      "unit": "km/h",
+      "did": "1003",
+      "formula": "(byte(3)*326)/255",
+      "valid": "(byte(3)*326)/255<=150",
+      "decimals": 1
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Toyota",
+   "model": "GR Yaris",
+   "ecu": {
+    "name": "Sterzo",
+    "address": "7B3",
+    "tx": "7B3",
+    "rx": "7BB",
+    "params": [
+     {
+      "label": "Angolo volante",
+      "unit": "°",
+      "did": "1004",
+      "formula": "(s16(byte(0)*256+byte(1)))*1.5",
+      "valid": "(s16(byte(0)*256+byte(1)))*1.5>=-410 && (s16(byte(0)*256+byte(1)))*1.5<=410",
+      "decimals": 1
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Toyota",
+   "model": "GR Yaris",
+   "ecu": {
+    "name": "Quadro Strumenti",
+    "address": "7C0",
+    "tx": "7C0",
+    "rx": "7C8",
+    "params": [
+     {
+      "label": "Livello carburante",
+      "unit": "L",
+      "did": "1022",
+      "formula": "(byte(0)*256+byte(1))/100",
+      "valid": "(byte(0)*256+byte(1))/100<655.35 && (byte(0)*256+byte(1))/100<=655.35",
+      "decimals": 1
+     },
+     {
+      "label": "Tensione batteria 12 V",
+      "unit": "V",
+      "did": "1021",
+      "formula": "(byte(0))/10",
+      "valid": "(byte(0))/10>0 && (byte(0))/10<=20",
+      "decimals": 2
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Toyota",
+   "model": "GR Yaris",
+   "ecu": {
+    "name": "Climatizzatore",
+    "address": "7C4",
+    "tx": "7C4",
+    "rx": "7CC",
+    "params": [
+     {
+      "label": "Temperatura abitacolo",
+      "unit": "°C",
+      "did": "1001",
+      "formula": "(s16(byte(0)*256+byte(1)))/100",
+      "valid": "(s16(byte(0)*256+byte(1)))/100>=-327.68 && (s16(byte(0)*256+byte(1)))/100<=327.67",
+      "decimals": 1
+     },
+     {
+      "label": "Temperatura esterna (clima)",
+      "unit": "°C",
+      "did": "1002",
+      "formula": "(s16(byte(0)*256+byte(1)))/100",
+      "valid": "(s16(byte(0)*256+byte(1)))/100>=-327.68 && (s16(byte(0)*256+byte(1)))/100<=327.67",
+      "decimals": 1
+     },
+     {
+      "label": "Velocità ventola abitacolo",
+      "unit": "",
+      "did": "2801",
+      "formula": "byte(0)",
+      "valid": "byte(0)<=7"
      }
     ]
    }
@@ -229456,10 +230645,12 @@
   },
   {
    "brand": "Hyundai",
-   "model": "Ioniq",
+   "model": "Ioniq Plug-in",
    "ecu": {
     "name": "Quadro Strumenti",
     "address": "7C6",
+    "tx": "7C6",
+    "rx": "7CE",
     "params": [
      {
       "label": "Km del quadro strumenti",
@@ -229484,17 +230675,22 @@
       "valid": "(byte(5))/12.8<=18",
       "decimals": 2
      }
-    ],
-    "tx": "7C6",
-    "rx": "7CE"
+    ]
    }
   },
   {
    "brand": "Hyundai",
-   "model": "Ioniq",
+   "model": "Ioniq Plug-in",
    "ecu": {
     "name": "Motore elettrico (MCU)",
     "address": "7E3",
+    "tx": "7E3",
+    "rx": "7EB",
+    "fuels": [
+     "ibrida",
+     "mild hybrid",
+     "plug-in hybrid"
+    ],
     "params": [
      {
       "label": "Giri motore elettrico",
@@ -229503,22 +230699,22 @@
       "formula": "s16(byte(5)*256+byte(4))",
       "valid": "s16(byte(5)*256+byte(4))>=-32768 && s16(byte(5)*256+byte(4))<=32767"
      }
-    ],
-    "tx": "7E3",
-    "rx": "7EB",
-    "fuels": [
-     "ibrida",
-     "mild hybrid",
-     "plug-in hybrid"
     ]
    }
   },
   {
    "brand": "Hyundai",
-   "model": "Ioniq",
+   "model": "Ioniq Plug-in",
    "ecu": {
     "name": "Caricatore di bordo",
     "address": "7E5",
+    "tx": "7E5",
+    "rx": "7ED",
+    "fuels": [
+     "ibrida",
+     "mild hybrid",
+     "plug-in hybrid"
+    ],
     "params": [
      {
       "label": "Corrente in ingresso caricatore",
@@ -229528,22 +230724,17 @@
       "valid": "(byte(25)*64)/25<=652",
       "decimals": 1
      }
-    ],
-    "tx": "7E5",
-    "rx": "7ED",
-    "fuels": [
-     "ibrida",
-     "mild hybrid",
-     "plug-in hybrid"
     ]
    }
   },
   {
    "brand": "Hyundai",
-   "model": "Ioniq",
+   "model": "Ioniq Plug-in",
    "ecu": {
     "name": "Centralina [7E6]",
     "address": "7E6",
+    "tx": "7E6",
+    "rx": "7EE",
     "params": [
      {
       "label": "Temperatura esterna",
@@ -229553,17 +230744,17 @@
       "valid": "(byte(12))/2-40>=-40 && (byte(12))/2-40<=87.5",
       "decimals": 1
      }
-    ],
-    "tx": "7E6",
-    "rx": "7EE"
+    ]
    }
   },
   {
    "brand": "Hyundai",
-   "model": "Ioniq",
+   "model": "Ioniq Plug-in",
    "ecu": {
     "name": "Centralina [7E7]",
     "address": "7E7",
+    "tx": "7E7",
+    "rx": "7EF",
     "params": [
      {
       "label": "Velocità ruota ant. DX",
@@ -229593,9 +230784,927 @@
       "formula": "byte(13)",
       "valid": "byte(13)<=255"
      }
+    ]
+   }
+  },
+  {
+   "brand": "Hyundai",
+   "model": "Ioniq Plug-in",
+   "ecu": {
+    "name": "Climatizzatore",
+    "address": "7B3",
+    "tx": "7B3",
+    "rx": "7BB",
+    "params": [
+     {
+      "label": "Velocità veicolo",
+      "unit": "km/h",
+      "did": "0100",
+      "formula": "byte(29)",
+      "valid": "byte(29)<=255"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Hyundai",
+   "model": "Ioniq Plug-in",
+   "ecu": {
+    "name": "Servosterzo",
+    "address": "7D4",
+    "tx": "7D4",
+    "rx": "7DC",
+    "params": [
+     {
+      "label": "Corrente servosterzo",
+      "unit": "A",
+      "did": "0101",
+      "formula": "s8(byte(11))",
+      "valid": "s8(byte(11))>=-128 && s8(byte(11))<=127",
+      "extra": true
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Hyundai",
+   "model": "Ioniq Plug-in",
+   "ecu": {
+    "name": "Batteria di trazione (BMS)",
+    "address": "7E4",
+    "tx": "7E4",
+    "rx": "7EC",
+    "fuels": [
+     "ibrida",
+     "mild hybrid",
+     "plug-in hybrid"
     ],
-    "tx": "7E7",
-    "rx": "7EF"
+    "params": [
+     {
+      "label": "Tensione modulo 1",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(4))/50",
+      "valid": "(byte(4))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 10",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(13))/50",
+      "valid": "(byte(13))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 11",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(14))/50",
+      "valid": "(byte(14))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 12",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(15))/50",
+      "valid": "(byte(15))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 13",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(16))/50",
+      "valid": "(byte(16))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 14",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(17))/50",
+      "valid": "(byte(17))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 15",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(18))/50",
+      "valid": "(byte(18))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 16",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(19))/50",
+      "valid": "(byte(19))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 17",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(20))/50",
+      "valid": "(byte(20))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 18",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(21))/50",
+      "valid": "(byte(21))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 19",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(22))/50",
+      "valid": "(byte(22))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 2",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(5))/50",
+      "valid": "(byte(5))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 20",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(23))/50",
+      "valid": "(byte(23))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 21",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(24))/50",
+      "valid": "(byte(24))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 22",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(25))/50",
+      "valid": "(byte(25))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 23",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(26))/50",
+      "valid": "(byte(26))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 24",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(27))/50",
+      "valid": "(byte(27))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 25",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(28))/50",
+      "valid": "(byte(28))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 26",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(29))/50",
+      "valid": "(byte(29))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 27",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(30))/50",
+      "valid": "(byte(30))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 28",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(31))/50",
+      "valid": "(byte(31))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 29",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(32))/50",
+      "valid": "(byte(32))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 3",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(6))/50",
+      "valid": "(byte(6))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 30",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(33))/50",
+      "valid": "(byte(33))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 31",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(34))/50",
+      "valid": "(byte(34))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 32",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(35))/50",
+      "valid": "(byte(35))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 33",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(4))/50",
+      "valid": "(byte(4))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 34",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(5))/50",
+      "valid": "(byte(5))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 35",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(6))/50",
+      "valid": "(byte(6))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 36",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(7))/50",
+      "valid": "(byte(7))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 37",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(8))/50",
+      "valid": "(byte(8))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 38",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(9))/50",
+      "valid": "(byte(9))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 39",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(10))/50",
+      "valid": "(byte(10))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 4",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(7))/50",
+      "valid": "(byte(7))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 40",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(11))/50",
+      "valid": "(byte(11))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 41",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(12))/50",
+      "valid": "(byte(12))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 42",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(13))/50",
+      "valid": "(byte(13))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 43",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(14))/50",
+      "valid": "(byte(14))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 44",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(15))/50",
+      "valid": "(byte(15))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 45",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(16))/50",
+      "valid": "(byte(16))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 46",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(17))/50",
+      "valid": "(byte(17))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 47",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(18))/50",
+      "valid": "(byte(18))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 48",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(19))/50",
+      "valid": "(byte(19))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 49",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(20))/50",
+      "valid": "(byte(20))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 5",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(8))/50",
+      "valid": "(byte(8))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 50",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(21))/50",
+      "valid": "(byte(21))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 51",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(22))/50",
+      "valid": "(byte(22))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 52",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(23))/50",
+      "valid": "(byte(23))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 53",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(24))/50",
+      "valid": "(byte(24))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 54",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(25))/50",
+      "valid": "(byte(25))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 55",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(26))/50",
+      "valid": "(byte(26))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 56",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(27))/50",
+      "valid": "(byte(27))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 57",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(28))/50",
+      "valid": "(byte(28))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 58",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(29))/50",
+      "valid": "(byte(29))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 59",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(30))/50",
+      "valid": "(byte(30))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 6",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(9))/50",
+      "valid": "(byte(9))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 60",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(31))/50",
+      "valid": "(byte(31))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 61",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(32))/50",
+      "valid": "(byte(32))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 62",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(33))/50",
+      "valid": "(byte(33))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 63",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(34))/50",
+      "valid": "(byte(34))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 64",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(35))/50",
+      "valid": "(byte(35))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 65",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(4))/50",
+      "valid": "(byte(4))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 66",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(5))/50",
+      "valid": "(byte(5))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 67",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(6))/50",
+      "valid": "(byte(6))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 68",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(7))/50",
+      "valid": "(byte(7))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 69",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(8))/50",
+      "valid": "(byte(8))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 7",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(10))/50",
+      "valid": "(byte(10))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 70",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(9))/50",
+      "valid": "(byte(9))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 71",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(10))/50",
+      "valid": "(byte(10))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 72",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(11))/50",
+      "valid": "(byte(11))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 73",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(12))/50",
+      "valid": "(byte(12))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 74",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(13))/50",
+      "valid": "(byte(13))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 75",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(14))/50",
+      "valid": "(byte(14))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 76",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(15))/50",
+      "valid": "(byte(15))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 77",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(16))/50",
+      "valid": "(byte(16))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 78",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(17))/50",
+      "valid": "(byte(17))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 79",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(18))/50",
+      "valid": "(byte(18))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 8",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(11))/50",
+      "valid": "(byte(11))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 80",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(19))/50",
+      "valid": "(byte(19))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 81",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(20))/50",
+      "valid": "(byte(20))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 82",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(21))/50",
+      "valid": "(byte(21))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 83",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(22))/50",
+      "valid": "(byte(22))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 84",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(23))/50",
+      "valid": "(byte(23))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 85",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(24))/50",
+      "valid": "(byte(24))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 86",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(25))/50",
+      "valid": "(byte(25))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 87",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(26))/50",
+      "valid": "(byte(26))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 88",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(27))/50",
+      "valid": "(byte(27))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 89",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(28))/50",
+      "valid": "(byte(28))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 9",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(12))/50",
+      "valid": "(byte(12))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 90",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(29))/50",
+      "valid": "(byte(29))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 91",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(30))/50",
+      "valid": "(byte(30))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 92",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(31))/50",
+      "valid": "(byte(31))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 93",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(32))/50",
+      "valid": "(byte(32))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 94",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(33))/50",
+      "valid": "(byte(33))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 95",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(34))/50",
+      "valid": "(byte(34))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 96",
+      "unit": "V",
+      "lid": "04",
+      "formula": "(byte(35))/50",
+      "valid": "(byte(35))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     }
+    ]
    }
   },
   {
@@ -231235,6 +233344,22 @@
       "formula": "(byte(16)*256+byte(17))/10-273",
       "valid": "(byte(16)*256+byte(17))/10-273>=-273 && (byte(16)*256+byte(17))/10-273<=6280",
       "decimals": 1
+     },
+     {
+      "label": "Livello carburante",
+      "unit": "L",
+      "did": "2030",
+      "formula": "(byte(0)*256+byte(1))*0.099934824",
+      "valid": "(byte(0)*256+byte(1))*0.099934824<=6549",
+      "decimals": 1
+     },
+     {
+      "label": "Pressione carburante (rail)",
+      "unit": "kPa",
+      "did": "2071",
+      "formula": "(byte(0)*256+byte(1))*0.4998701",
+      "valid": "(byte(0)*256+byte(1))*0.4998701<=32758",
+      "decimals": 1
      }
     ],
     "tx": "7E0",
@@ -231267,6 +233392,33 @@
     ],
     "tx": "7E1",
     "rx": "7E9"
+   }
+  },
+  {
+   "brand": "Mercedes-Benz",
+   "model": "GLE / Classe M",
+   "ecu": {
+    "name": "Centralina [7E5]",
+    "address": "7E5",
+    "tx": "7E5",
+    "rx": "7ED",
+    "fuels": [
+     "diesel mild hybrid",
+     "elettrica",
+     "ibrida",
+     "mild hybrid",
+     "plug-in hybrid"
+    ],
+    "params": [
+     {
+      "label": "Carica batteria di trazione",
+      "unit": "%",
+      "did": "6050",
+      "formula": "(byte(0)*256+byte(1))/100",
+      "valid": "(byte(0)*256+byte(1))/100<=100",
+      "decimals": 1
+     }
+    ]
    }
   },
   {
@@ -231394,6 +233546,337 @@
     ],
     "tx": "7E0",
     "rx": "7E8"
+   }
+  },
+  {
+   "brand": "Mitsubishi",
+   "model": "Pajero Sport (III)",
+   "ecu": {
+    "name": "Climatizzatore",
+    "address": "688",
+    "tx": "688",
+    "rx": "511",
+    "params": [
+     {
+      "label": "Accensioni compressore clima",
+      "unit": "",
+      "lid": "80",
+      "formula": "byte(3)*65536+byte(4)*256+byte(5)",
+      "valid": "byte(3)*65536+byte(4)*256+byte(5)<=16777215",
+      "extra": true
+     },
+     {
+      "label": "Accensioni lunotto termico",
+      "unit": "",
+      "lid": "80",
+      "formula": "byte(6)*256+byte(7)",
+      "valid": "byte(6)*256+byte(7)<=65535",
+      "extra": true
+     },
+     {
+      "label": "Temperatura abitacolo",
+      "unit": "°C",
+      "lid": "10",
+      "formula": "(byte(0))/4-16",
+      "valid": "(byte(0))/4-16>=-16 && (byte(0))/4-16<=47.75",
+      "decimals": 1
+     },
+     {
+      "label": "Temperatura esterna",
+      "unit": "°C",
+      "lid": "11",
+      "formula": "(byte(0))/2-40",
+      "valid": "(byte(0))/2-40>=-40 && (byte(0))/2-40<=87.5",
+      "decimals": 1
+     },
+     {
+      "label": "Temperatura impostata lato guida",
+      "unit": "°C",
+      "lid": "34",
+      "formula": "(byte(2))/2",
+      "valid": "(byte(2))/2<=50",
+      "decimals": 1
+     },
+     {
+      "label": "Temperatura impostata lato passeggero",
+      "unit": "°C",
+      "lid": "34",
+      "formula": "(byte(3))/2",
+      "valid": "(byte(3))/2<=50",
+      "decimals": 1
+     },
+     {
+      "label": "Temperatura liquido motore",
+      "unit": "°C",
+      "lid": "10",
+      "formula": "byte(4)-40",
+      "valid": "byte(4)-40>=-40 && byte(4)-40<=215"
+     },
+     {
+      "label": "Tempo in ricircolo",
+      "unit": "min",
+      "lid": "81",
+      "formula": "(byte(22)*256+byte(23))*5",
+      "valid": "(byte(22)*256+byte(23))*5<=327675"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Mitsubishi",
+   "model": "Pajero Sport (III)",
+   "ecu": {
+    "name": "Quadro Strumenti",
+    "address": "6A0",
+    "tx": "6A0",
+    "rx": "514",
+    "params": [
+     {
+      "label": "Contachilometri",
+      "unit": "km",
+      "lid": "AD",
+      "formula": "byte(2)*65536+byte(1)*256+byte(0)",
+      "valid": "byte(2)*65536+byte(1)*256+byte(0)<16777215 && byte(2)*65536+byte(1)*256+byte(0)<=16777215",
+      "slow": true
+     },
+     {
+      "label": "Livello carburante",
+      "unit": "%",
+      "lid": "A3",
+      "formula": "byte(2)-16",
+      "valid": "byte(2)-16<=100"
+     },
+     {
+      "label": "Mesi al prossimo tagliando",
+      "unit": "",
+      "lid": "BC",
+      "formula": "byte(4)",
+      "valid": "byte(4)<=255",
+      "extra": true
+     },
+     {
+      "label": "Tensione quadro strumenti",
+      "unit": "V",
+      "lid": "AF",
+      "formula": "(byte(0))/10",
+      "valid": "(byte(0))/10<=25.5",
+      "decimals": 2
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Mitsubishi",
+   "model": "Pajero Sport (III)",
+   "ecu": {
+    "name": "ABS / ESP",
+    "address": "784",
+    "tx": "784",
+    "rx": "785",
+    "params": [
+     {
+      "label": "Contachilometri",
+      "unit": "km",
+      "lid": "54",
+      "formula": "((byte(3)*256+byte(4))*128)/5",
+      "valid": "((byte(3)*256+byte(4))*128)/5<=1677696",
+      "decimals": 1,
+      "slow": true
+     },
+     {
+      "label": "Velocità ruota ant. DX",
+      "unit": "km/h",
+      "lid": "01",
+      "formula": "(byte(2)*256+byte(3))/100",
+      "valid": "(byte(2)*256+byte(3))/100<=655.35",
+      "decimals": 1
+     },
+     {
+      "label": "Velocità ruota ant. SX",
+      "unit": "km/h",
+      "lid": "01",
+      "formula": "(byte(0)*256+byte(1))/100",
+      "valid": "(byte(0)*256+byte(1))/100<=655.35",
+      "decimals": 1
+     },
+     {
+      "label": "Velocità ruota post. DX",
+      "unit": "km/h",
+      "lid": "01",
+      "formula": "(byte(6)*256+byte(7))/100",
+      "valid": "(byte(6)*256+byte(7))/100<=655.35",
+      "decimals": 1
+     },
+     {
+      "label": "Velocità ruota post. SX",
+      "unit": "km/h",
+      "lid": "01",
+      "formula": "(byte(4)*256+byte(5))/100",
+      "valid": "(byte(4)*256+byte(5))/100<=655.35",
+      "decimals": 1
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Mitsubishi",
+   "model": "Pajero Sport (III)",
+   "ecu": {
+    "name": "Trazione integrale",
+    "address": "7B6",
+    "tx": "7B6",
+    "rx": "7B7",
+    "params": [
+     {
+      "label": "Km registrati dalla centralina",
+      "unit": "km",
+      "lid": "30",
+      "formula": "(byte(2)*65536+byte(3)*256+byte(4))/10",
+      "valid": "(byte(2)*65536+byte(3)*256+byte(4))/10<=1677721.5",
+      "decimals": 1,
+      "slow": true
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Mitsubishi",
+   "model": "Pajero Sport (III)",
+   "ecu": {
+    "name": "Motore: dati del costruttore",
+    "address": "7E0",
+    "tx": "7E0",
+    "rx": "7E8",
+    "params": [
+     {
+      "label": "Comando valvola EGR",
+      "unit": "%",
+      "lid": "47",
+      "formula": "(byte(1))/2.5497195309",
+      "valid": "(byte(1))/2.5497195309<=100",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Compressore clima acceso",
+      "unit": "",
+      "lid": "4E",
+      "formula": "floor(byte(3)/128)",
+      "valid": "floor(byte(3)/128)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "Filtro antiparticolato: fuliggine",
+      "unit": "",
+      "lid": "15",
+      "formula": "byte(3)",
+      "valid": "byte(3)<=255"
+     },
+     {
+      "label": "Filtro antiparticolato: pressione differenziale",
+      "unit": "kPa",
+      "lid": "10",
+      "formula": "(byte(3))/2-10",
+      "valid": "(byte(3))/2-10>=-10 && (byte(3))/2-10<=117",
+      "decimals": 1
+     },
+     {
+      "label": "Motore al minimo",
+      "unit": "",
+      "lid": "1D",
+      "formula": "floor(byte(0)/128)",
+      "valid": "floor(byte(0)/128)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "Pedale del freno premuto",
+      "unit": "",
+      "lid": "1D",
+      "formula": "(byte(3)-floor(byte(3)/2)*2)",
+      "valid": "(byte(3)-floor(byte(3)/2)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "Pressione turbo",
+      "unit": "kPa",
+      "lid": "02",
+      "formula": "(byte(2)*0.19285)*6.89476",
+      "valid": "byte(2)*0.19285<=49.17",
+      "decimals": 1
+     },
+     {
+      "label": "Temperatura batteria 12 V",
+      "unit": "°C",
+      "lid": "46",
+      "formula": "byte(2)-40",
+      "valid": "byte(2)-40>=-40 && byte(2)-40<=215",
+      "extra": true
+     },
+     {
+      "label": "Temperatura carburante",
+      "unit": "°C",
+      "lid": "49",
+      "formula": "byte(4)-40",
+      "valid": "byte(4)-40>=-40 && byte(4)-40<=215"
+     },
+     {
+      "label": "Tensione batteria 12 V",
+      "unit": "V",
+      "lid": "01",
+      "formula": "(byte(0)*18)/255",
+      "valid": "(byte(0)*18)/255<=18",
+      "decimals": 2
+     },
+     {
+      "label": "Tensione debimetro",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(2)*5)/255",
+      "valid": "(byte(2)*5)/255<=5",
+      "decimals": 2,
+      "extra": true
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Mitsubishi",
+   "model": "Pajero Sport (III)",
+   "ecu": {
+    "name": "Cambio",
+    "address": "7E1",
+    "tx": "7E1",
+    "rx": "7E9",
+    "params": [
+     {
+      "label": "Giri in uscita dal cambio",
+      "unit": "giri/min",
+      "lid": "02",
+      "formula": "(byte(3)*256+byte(4))/2",
+      "valid": "(byte(3)*256+byte(4))/2<=32767.5",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Temperatura olio cambio",
+      "unit": "°C",
+      "lid": "02",
+      "formula": "byte(5)-40",
+      "valid": "byte(5)-40>=-40 && byte(5)-40<=215"
+     }
+    ]
    }
   },
   {
@@ -235047,6 +237530,291 @@
      "extra": true
     }
    ]
+  },
+  {
+   "brand": "Volkswagen",
+   "model": "Tayron",
+   "ecu": {
+    "name": "Gateway",
+    "address": "710",
+    "tx": "710",
+    "rx": "77A",
+    "params": [
+     {
+      "label": "Capacità stimata batteria 12 V",
+      "unit": "Ah",
+      "did": "2AF7",
+      "formula": "byte(22)",
+      "valid": "byte(22)<=100",
+      "slow": true,
+      "extra": true
+     },
+     {
+      "label": "Carica batteria 12 V",
+      "unit": "%",
+      "did": "2AF7",
+      "formula": "byte(7)",
+      "valid": "byte(7)<=100"
+     },
+     {
+      "label": "Consumo medio, fascia 0",
+      "unit": "kWh/100 km",
+      "did": "2AB7",
+      "formula": "(byte(0)*256+byte(1))/10",
+      "valid": "(byte(0)*256+byte(1))/10<=6553",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Consumo medio, fascia 1",
+      "unit": "kWh/100 km",
+      "did": "2AB7",
+      "formula": "(byte(2)*256+byte(3))/10",
+      "valid": "(byte(2)*256+byte(3))/10<=6553",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Consumo medio, fascia 2",
+      "unit": "kWh/100 km",
+      "did": "2AB7",
+      "formula": "(byte(4)*256+byte(5))/10",
+      "valid": "(byte(4)*256+byte(5))/10<=6553",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Consumo medio, fascia 3",
+      "unit": "kWh/100 km",
+      "did": "2AB7",
+      "formula": "(byte(6)*256+byte(7))/10",
+      "valid": "(byte(6)*256+byte(7))/10<=6553",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Consumo medio, fascia 4",
+      "unit": "kWh/100 km",
+      "did": "2AB7",
+      "formula": "(byte(8)*256+byte(9))/10",
+      "valid": "(byte(8)*256+byte(9))/10<=6553",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Consumo medio, fascia 5",
+      "unit": "kWh/100 km",
+      "did": "2AB7",
+      "formula": "(byte(10)*256+byte(11))/10",
+      "valid": "(byte(10)*256+byte(11))/10<=6553",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Convertitore DC/DC: corrente",
+      "unit": "A",
+      "did": "2A53",
+      "formula": "byte(1)*256+byte(2)-511",
+      "valid": "byte(1)*256+byte(2)-511>=-511 && byte(1)*256+byte(2)-511<=65024",
+      "extra": true
+     },
+     {
+      "label": "Convertitore DC/DC: tensione in uscita",
+      "unit": "V",
+      "did": "2A53",
+      "formula": "(byte(0))/10",
+      "valid": "(byte(0))/10<=25.5",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Corrente batteria 12 V",
+      "unit": "A",
+      "did": "2AF7",
+      "formula": "(s32(byte(2)*16777216+byte(3)*65536+byte(4)*256+byte(5)))/1000",
+      "valid": "(s32(byte(2)*16777216+byte(3)*65536+byte(4)*256+byte(5)))/1000>=-1000000 && (s32(byte(2)*16777216+byte(3)*65536+byte(4)*256+byte(5)))/1000<=1000000",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Invecchiamento batteria 12 V (capacità)",
+      "unit": "%",
+      "did": "2AF7",
+      "formula": "byte(20)",
+      "valid": "byte(20)<=100",
+      "slow": true
+     },
+     {
+      "label": "Invecchiamento batteria 12 V (potenza)",
+      "unit": "%",
+      "did": "2AF7",
+      "formula": "byte(21)",
+      "valid": "byte(21)<=100",
+      "slow": true
+     },
+     {
+      "label": "Temperatura batteria 12 V",
+      "unit": "°C",
+      "did": "2AF7",
+      "formula": "byte(8)-40",
+      "valid": "byte(8)-40>=-40 && byte(8)-40<=215",
+      "extra": true
+     },
+     {
+      "label": "Temperatura sensore batteria 12 V",
+      "unit": "°C",
+      "did": "2AF7",
+      "formula": "byte(9)-40",
+      "valid": "byte(9)-40>=-40 && byte(9)-40<=215",
+      "extra": true
+     },
+     {
+      "label": "Tensione batteria 12 V",
+      "unit": "V",
+      "did": "2AF7",
+      "formula": "(byte(0)*256+byte(1))/1000+4",
+      "valid": "(byte(0)*256+byte(1))/1000+4<=69",
+      "decimals": 2
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Volkswagen",
+   "model": "Tayron",
+   "ecu": {
+    "name": "Quadro Strumenti",
+    "address": "714",
+    "tx": "714",
+    "rx": "77E",
+    "params": [
+     {
+      "label": "Temperatura esterna",
+      "unit": "°C",
+      "did": "1014",
+      "formula": "(byte(0))/2-50",
+      "valid": "(byte(0))/2-50>=-50 && (byte(0))/2-50<=77.5",
+      "decimals": 1
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Volkswagen",
+   "model": "Tayron",
+   "ecu": {
+    "name": "Climatizzatore",
+    "address": "746",
+    "tx": "746",
+    "rx": "7B0",
+    "params": [
+     {
+      "label": "Giri compressore clima",
+      "unit": "giri/min",
+      "did": "2603",
+      "formula": "byte(0)*100",
+      "valid": "byte(0)*100<=25500",
+      "extra": true
+     },
+     {
+      "label": "Inquinamento aria esterna",
+      "unit": "",
+      "did": "26ED",
+      "formula": "(s8(byte(0)))/10",
+      "valid": "(s8(byte(0)))/10>=-12.8 && (s8(byte(0)))/10<=12.7",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Posizione sportello temperatura ant. DX",
+      "unit": "%",
+      "did": "2626",
+      "formula": "(byte(2))/2",
+      "valid": "(byte(2))/2<=100",
+      "decimals": 1
+     },
+     {
+      "label": "Posizione sportello temperatura ant. SX",
+      "unit": "%",
+      "did": "2622",
+      "formula": "(byte(2))/2",
+      "valid": "(byte(2))/2<=100",
+      "decimals": 1
+     },
+     {
+      "label": "Potenza assorbita dal climatizzatore",
+      "unit": "kW",
+      "did": "0800",
+      "formula": "(byte(5)*256+byte(6))*0.001",
+      "valid": "byte(5)*256+byte(6)<65535 && byte(5)*256+byte(6)<=65535",
+      "decimals": 3,
+      "extra": true
+     },
+     {
+      "label": "Pressione gas del clima",
+      "unit": "bar",
+      "did": "4EEF",
+      "formula": "((byte(0)*256+byte(1))*88)/10000",
+      "valid": "((byte(0)*256+byte(1))*88)/10000<=576.708",
+      "decimals": 2
+     },
+     {
+      "label": "Temperatura gas clima interna, sensore 1",
+      "unit": "°C",
+      "did": "4EEF",
+      "formula": "((byte(4)*256+byte(5))*10)/100-40",
+      "valid": "((byte(4)*256+byte(5))*10)/100-40<369.4 && ((byte(4)*256+byte(5))*10)/100-40>=-40 && ((byte(4)*256+byte(5))*10)/100-40<=369.4",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Temperatura gas clima, sensore 1",
+      "unit": "°C",
+      "did": "4EEF",
+      "formula": "((byte(2)*256+byte(3))*10)/100-40",
+      "valid": "((byte(2)*256+byte(3))*10)/100-40<369.4 && ((byte(2)*256+byte(3))*10)/100-40>=-40 && ((byte(2)*256+byte(3))*10)/100-40<=369.4",
+      "decimals": 1,
+      "extra": true
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Volkswagen",
+   "model": "Tayron",
+   "ecu": {
+    "name": "Telematica / chiamata di emergenza",
+    "address": "767",
+    "tx": "767",
+    "rx": "7D1",
+    "params": [
+     {
+      "label": "Carica batteria chiamata di emergenza",
+      "unit": "%",
+      "did": "0838",
+      "formula": "byte(1)",
+      "valid": "byte(1)<=100",
+      "slow": true,
+      "extra": true
+     },
+     {
+      "label": "Satelliti GPS agganciati",
+      "unit": "",
+      "did": "2431",
+      "formula": "byte(1)",
+      "valid": "byte(1)<=255",
+      "extra": true
+     },
+     {
+      "label": "Satelliti GPS visibili",
+      "unit": "",
+      "did": "2431",
+      "formula": "byte(0)",
+      "valid": "byte(0)<=255",
+      "extra": true
+     }
+    ]
+   }
   },
   {
    "brand": "Abarth",
@@ -239810,6 +242578,306 @@
    }
   },
   {
+   "brand": "BMW",
+   "model": "M3 (F80)",
+   "ecu": {
+    "name": "Freni (DSC)",
+    "address": "X29",
+    "params": [
+     {
+      "label": "Velocità ruota ant. DX",
+      "unit": "km/h",
+      "did": "DBE4",
+      "formula": "(s16(byte(2)*256+byte(3)))/100",
+      "valid": "(s16(byte(2)*256+byte(3)))/100>=-327.68 && (s16(byte(2)*256+byte(3)))/100<=327.67",
+      "decimals": 1
+     },
+     {
+      "label": "Velocità ruota ant. SX",
+      "unit": "km/h",
+      "did": "DBE4",
+      "formula": "(s16(byte(0)*256+byte(1)))/100",
+      "valid": "(s16(byte(0)*256+byte(1)))/100>=-327.68 && (s16(byte(0)*256+byte(1)))/100<=327.67",
+      "decimals": 1
+     },
+     {
+      "label": "Velocità ruota post. DX",
+      "unit": "km/h",
+      "did": "DBE4",
+      "formula": "(s16(byte(6)*256+byte(7)))/100",
+      "valid": "(s16(byte(6)*256+byte(7)))/100>=-327.68 && (s16(byte(6)*256+byte(7)))/100<=327.67",
+      "decimals": 1
+     },
+     {
+      "label": "Velocità ruota post. SX",
+      "unit": "km/h",
+      "did": "DBE4",
+      "formula": "(s16(byte(4)*256+byte(5)))/100",
+      "valid": "(s16(byte(4)*256+byte(5)))/100>=-327.68 && (s16(byte(4)*256+byte(5)))/100<=327.67",
+      "decimals": 1
+     }
+    ]
+   }
+  },
+  {
+   "brand": "BMW",
+   "model": "M3 (F80)",
+   "ecu": {
+    "name": "Accesso e avviamento (CAS/BDC)",
+    "address": "X40",
+    "params": [
+     {
+      "label": "Contachilometri",
+      "unit": "km",
+      "did": "1700",
+      "formula": "byte(0)*16777216+byte(1)*65536+byte(2)*256+byte(3)",
+      "valid": "byte(0)*16777216+byte(1)*65536+byte(2)*256+byte(3)<=1000000",
+      "slow": true
+     }
+    ]
+   }
+  },
+  {
+   "brand": "BMW",
+   "model": "M3 (F80)",
+   "ecu": {
+    "name": "Quadro Strumenti (KOMBI)",
+    "address": "X60",
+    "params": [
+     {
+      "label": "Contachilometri",
+      "unit": "km",
+      "did": "D10D",
+      "formula": "byte(0)*16777216+byte(1)*65536+byte(2)*256+byte(3)",
+      "valid": "byte(0)*16777216+byte(1)*65536+byte(2)*256+byte(3)<=4294967295",
+      "slow": true
+     },
+     {
+      "label": "Temperatura esterna",
+      "unit": "°C",
+      "did": "D112",
+      "formula": "(byte(0))/2-40",
+      "valid": "(byte(0))/2-40>=-40 && (byte(0))/2-40<=87.5",
+      "decimals": 1
+     },
+     {
+      "label": "Velocità veicolo",
+      "unit": "km/h",
+      "did": "D107",
+      "formula": "(byte(0)*256+byte(1))/10",
+      "valid": "(byte(0)*256+byte(1))/10<=255",
+      "decimals": 1
+     }
+    ]
+   }
+  },
+  {
+   "brand": "BMW",
+   "model": "M3 (F80)",
+   "ecu": {
+    "name": "Unità multimediale",
+    "address": "X63",
+    "params": [
+     {
+      "label": "Marcia inserita",
+      "unit": "",
+      "did": "D031",
+      "formula": "byte(0)",
+      "valid": "byte(0)<=255 && byte(0)>=1 && byte(0)<=10"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "BMW",
+   "model": "XM (G09)",
+   "ecu": {
+    "name": "Batteria di trazione (SME)",
+    "address": "X07",
+    "fuels": [
+     "diesel mild hybrid",
+     "elettrica",
+     "ibrida",
+     "mild hybrid",
+     "plug-in hybrid"
+    ],
+    "params": [
+     {
+      "label": "Carica batteria di trazione",
+      "unit": "%",
+      "did": "E5CE",
+      "formula": "(byte(0)*256+byte(1))/100",
+      "valid": "(byte(0)*256+byte(1))/100<=100",
+      "decimals": 1
+     },
+     {
+      "label": "Temperatura batteria (max)",
+      "unit": "°C",
+      "did": "DDC0",
+      "formula": "(s16(byte(2)*256+byte(3)))/100",
+      "valid": "(s16(byte(2)*256+byte(3)))/100>=-327.67 && (s16(byte(2)*256+byte(3)))/100<=327.67",
+      "decimals": 1
+     },
+     {
+      "label": "Temperatura batteria (min)",
+      "unit": "°C",
+      "did": "DDC0",
+      "formula": "(s16(byte(0)*256+byte(1)))/100",
+      "valid": "(s16(byte(0)*256+byte(1)))/100>=-327.67 && (s16(byte(0)*256+byte(1)))/100<=327.67",
+      "decimals": 1
+     }
+    ]
+   }
+  },
+  {
+   "brand": "BMW",
+   "model": "XM (G09)",
+   "ecu": {
+    "name": "Cambio automatico (EGS)",
+    "address": "X18",
+    "params": [
+     {
+      "label": "Contachilometri",
+      "unit": "km",
+      "did": "DA23",
+      "formula": "(byte(0)*16777216+byte(1)*65536+byte(2)*256+byte(3))*8",
+      "valid": "(byte(0)*16777216+byte(1)*65536+byte(2)*256+byte(3))*8<=1000000",
+      "slow": true,
+      "extra": true
+     },
+     {
+      "label": "Giri convertitore di coppia",
+      "unit": "giri/min",
+      "did": "DA2A",
+      "formula": "s16(byte(0)*256+byte(1))",
+      "valid": "s16(byte(0)*256+byte(1))>=-32768 && s16(byte(0)*256+byte(1))<=32767",
+      "extra": true
+     },
+     {
+      "label": "Giri in uscita dal cambio",
+      "unit": "giri/min",
+      "did": "DA2A",
+      "formula": "s16(byte(2)*256+byte(3))",
+      "valid": "s16(byte(2)*256+byte(3))>=-32768 && s16(byte(2)*256+byte(3))<=32767",
+      "extra": true
+     },
+     {
+      "label": "Modalità di guida",
+      "unit": "",
+      "did": "DA2E",
+      "formula": "byte(1)",
+      "values": {
+       "3": "D",
+       "5": "Sport"
+      },
+      "extra": true
+     },
+     {
+      "label": "Temperatura olio motore",
+      "unit": "°C",
+      "did": "DA25",
+      "formula": "s16(byte(0)*256+byte(1))-48",
+      "valid": "s16(byte(0)*256+byte(1))-48>=-500 && s16(byte(0)*256+byte(1))-48<=500"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "BMW",
+   "model": "XM (G09)",
+   "ecu": {
+    "name": "Ripartitore di coppia",
+    "address": "X19",
+    "params": [
+     {
+      "label": "Coppia sull'asse anteriore",
+      "unit": "Nm",
+      "did": "DB32",
+      "formula": "(s16(byte(0)*256+byte(1)))/4",
+      "valid": "(s16(byte(0)*256+byte(1)))/4>=-8000 && (s16(byte(0)*256+byte(1)))/4<=8000",
+      "decimals": 1,
+      "extra": true
+     }
+    ]
+   }
+  },
+  {
+   "brand": "BMW",
+   "model": "XM (G09)",
+   "ecu": {
+    "name": "Freni (DSC)",
+    "address": "X29",
+    "params": [
+     {
+      "label": "Velocità ruota ant. DX",
+      "unit": "km/h",
+      "did": "DBE4",
+      "formula": "(s16(byte(2)*256+byte(3)))/100",
+      "valid": "(s16(byte(2)*256+byte(3)))/100>=-327.68 && (s16(byte(2)*256+byte(3)))/100<=327.67",
+      "decimals": 1
+     },
+     {
+      "label": "Velocità ruota ant. SX",
+      "unit": "km/h",
+      "did": "DBE4",
+      "formula": "(s16(byte(0)*256+byte(1)))/100",
+      "valid": "(s16(byte(0)*256+byte(1)))/100>=-327.68 && (s16(byte(0)*256+byte(1)))/100<=327.67",
+      "decimals": 1
+     },
+     {
+      "label": "Velocità ruota post. DX",
+      "unit": "km/h",
+      "did": "DBE4",
+      "formula": "(s16(byte(6)*256+byte(7)))/100",
+      "valid": "(s16(byte(6)*256+byte(7)))/100>=-327.68 && (s16(byte(6)*256+byte(7)))/100<=327.67",
+      "decimals": 1
+     },
+     {
+      "label": "Velocità ruota post. SX",
+      "unit": "km/h",
+      "did": "DBE4",
+      "formula": "(s16(byte(4)*256+byte(5)))/100",
+      "valid": "(s16(byte(4)*256+byte(5)))/100>=-327.68 && (s16(byte(4)*256+byte(5)))/100<=327.67",
+      "decimals": 1
+     }
+    ]
+   }
+  },
+  {
+   "brand": "BMW",
+   "model": "XM (G09)",
+   "ecu": {
+    "name": "Quadro Strumenti (KOMBI)",
+    "address": "X60",
+    "params": [
+     {
+      "label": "Contachilometri",
+      "unit": "km",
+      "did": "D10D",
+      "formula": "byte(0)*16777216+byte(1)*65536+byte(2)*256+byte(3)",
+      "valid": "byte(0)*16777216+byte(1)*65536+byte(2)*256+byte(3)<=4294967295",
+      "slow": true
+     },
+     {
+      "label": "Temperatura esterna",
+      "unit": "°C",
+      "did": "D112",
+      "formula": "(byte(0))/2-40",
+      "valid": "(byte(0))/2-40>=-40 && (byte(0))/2-40<=87.5",
+      "decimals": 1
+     },
+     {
+      "label": "Velocità veicolo",
+      "unit": "km/h",
+      "did": "D107",
+      "formula": "(byte(0)*256+byte(1))/10",
+      "valid": "(byte(0)*256+byte(1))/10<=255",
+      "decimals": 1
+     }
+    ]
+   }
+  },
+  {
    "brand": "Ford",
    "model": "Focus Mk3",
    "ecu": {
@@ -241655,6 +244723,1851 @@
    }
   },
   {
+   "brand": "Hyundai",
+   "model": "Ioniq Hybrid",
+   "ecu": {
+    "name": "Scatola fusibili (IGPM)",
+    "address": "770",
+    "tx": "770",
+    "rx": "778",
+    "params": [
+     {
+      "label": "Abbaglianti accesi",
+      "unit": "",
+      "did": "BC09",
+      "formula": "(byte(6)-floor(byte(6)/2)*2)",
+      "valid": "(byte(6)-floor(byte(6)/2)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "Anabbaglianti accesi",
+      "unit": "",
+      "did": "BC09",
+      "formula": "(byte(7)-floor(byte(7)/2)*2)",
+      "valid": "(byte(7)-floor(byte(7)/2)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "Bagagliaio aperto",
+      "unit": "",
+      "did": "BC03",
+      "formula": "floor(byte(4)/128)",
+      "valid": "floor(byte(4)/128)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "Freccia destra accesa",
+      "unit": "",
+      "did": "BC08",
+      "formula": "(floor(byte(4)/4)-floor(byte(4)/8)*2)",
+      "valid": "(floor(byte(4)/4)-floor(byte(4)/8)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "Freccia sinistra accesa",
+      "unit": "",
+      "did": "BC08",
+      "formula": "(floor(byte(4)/2)-floor(byte(4)/4)*2)",
+      "valid": "(floor(byte(4)/2)-floor(byte(4)/4)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "Lunotto termico acceso",
+      "unit": "",
+      "did": "BC07",
+      "formula": "(byte(5)-floor(byte(5)/2)*2)",
+      "valid": "(byte(5)-floor(byte(5)/2)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "Porta post. DX aperta",
+      "unit": "",
+      "did": "BC03",
+      "formula": "(floor(byte(4)/4)-floor(byte(4)/8)*2)",
+      "valid": "(floor(byte(4)/4)-floor(byte(4)/8)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "Retromarcia inserita",
+      "unit": "",
+      "did": "BC04",
+      "formula": "(floor(byte(4)/16)-floor(byte(4)/32)*2)",
+      "valid": "(floor(byte(4)/16)-floor(byte(4)/32)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Hyundai",
+   "model": "Ioniq Hybrid",
+   "ecu": {
+    "name": "Body Computer",
+    "address": "7A0",
+    "tx": "7A0",
+    "rx": "7A8",
+    "params": [
+     {
+      "label": "Pressione gomma ant. SX",
+      "unit": "bar",
+      "did": "C00B",
+      "formula": "((byte(4))/5)*0.0689476",
+      "valid": "(byte(4))/5<=51",
+      "decimals": 2
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Hyundai",
+   "model": "Ioniq Hybrid",
+   "ecu": {
+    "name": "Climatizzatore",
+    "address": "7B3",
+    "tx": "7B3",
+    "rx": "7BB",
+    "params": [
+     {
+      "label": "Velocità veicolo",
+      "unit": "km/h",
+      "did": "0100",
+      "formula": "byte(29)",
+      "valid": "byte(29)<=255"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Hyundai",
+   "model": "Ioniq Hybrid",
+   "ecu": {
+    "name": "Quadro Strumenti",
+    "address": "7C6",
+    "tx": "7C6",
+    "rx": "7CE",
+    "params": [
+     {
+      "label": "Km del quadro strumenti",
+      "unit": "km",
+      "did": "B002",
+      "formula": "byte(6)*65536+byte(7)*256+byte(8)",
+      "valid": "byte(6)*65536+byte(7)*256+byte(8)>0 && byte(6)*65536+byte(7)*256+byte(8)<=16777215"
+     },
+     {
+      "label": "Livello carburante",
+      "unit": "L",
+      "did": "B002",
+      "formula": "(byte(4))/2",
+      "valid": "(byte(4))/2<127.5 && (byte(4))/2<=127.5",
+      "decimals": 1
+     },
+     {
+      "label": "Tensione quadro strumenti",
+      "unit": "V",
+      "did": "B002",
+      "formula": "(byte(5))/12.8",
+      "valid": "(byte(5))/12.8<=18",
+      "decimals": 2
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Hyundai",
+   "model": "Ioniq Hybrid",
+   "ecu": {
+    "name": "ABS / ESC",
+    "address": "7D1",
+    "tx": "7D1",
+    "rx": "7D9",
+    "params": [
+     {
+      "label": "Angolo volante",
+      "unit": "°",
+      "did": "0104",
+      "formula": "(s16(byte(25)*256+byte(26)))/10",
+      "valid": "(s16(byte(25)*256+byte(26)))/10>=-3276.8 && (s16(byte(25)*256+byte(26)))/10<=3276.7",
+      "decimals": 1
+     },
+     {
+      "label": "Velocità media",
+      "unit": "km/h",
+      "did": "0104",
+      "formula": "byte(6)",
+      "valid": "byte(6)<=255",
+      "extra": true
+     },
+     {
+      "label": "Velocità ruota ant. DX",
+      "unit": "km/h",
+      "did": "C101",
+      "formula": "byte(12)",
+      "valid": "byte(12)<=255"
+     },
+     {
+      "label": "Velocità ruota ant. SX",
+      "unit": "km/h",
+      "did": "C101",
+      "formula": "byte(11)",
+      "valid": "byte(11)<=255"
+     },
+     {
+      "label": "Velocità ruota post. DX",
+      "unit": "km/h",
+      "did": "C101",
+      "formula": "byte(14)",
+      "valid": "byte(14)<=255"
+     },
+     {
+      "label": "Velocità ruota post. SX",
+      "unit": "km/h",
+      "did": "C101",
+      "formula": "byte(13)",
+      "valid": "byte(13)<=255"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Hyundai",
+   "model": "Ioniq Hybrid",
+   "ecu": {
+    "name": "Servosterzo",
+    "address": "7D4",
+    "tx": "7D4",
+    "rx": "7DC",
+    "params": [
+     {
+      "label": "Corrente servosterzo",
+      "unit": "A",
+      "did": "0101",
+      "formula": "s8(byte(11))",
+      "valid": "s8(byte(11))>=-128 && s8(byte(11))<=127",
+      "extra": true
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Hyundai",
+   "model": "Ioniq Hybrid",
+   "engineParams": [
+    {
+     "label": "Carica batteria 12 V",
+     "unit": "%",
+     "did": "E001",
+     "formula": "byte(6)",
+     "valid": "byte(6)<255 && byte(6)<=255"
+    },
+    {
+     "label": "Ritardo anticipo per battito cil. 1",
+     "unit": "°",
+     "did": "E019",
+     "formula": "byte(21)*0.75-191.25",
+     "valid": "byte(21)*0.75-191.25>=-191.25 && byte(21)*0.75-191.25<=0",
+     "decimals": 1,
+     "extra": true
+    },
+    {
+     "label": "Ritardo anticipo per battito cil. 2",
+     "unit": "°",
+     "did": "E019",
+     "formula": "byte(22)*0.75-191.25",
+     "valid": "byte(22)*0.75-191.25>=-191.25 && byte(22)*0.75-191.25<=0",
+     "decimals": 1,
+     "extra": true
+    },
+    {
+     "label": "Ritardo anticipo per battito cil. 3",
+     "unit": "°",
+     "did": "E019",
+     "formula": "byte(23)*0.75-191.25",
+     "valid": "byte(23)*0.75-191.25>=-191.25 && byte(23)*0.75-191.25<=0",
+     "decimals": 1,
+     "extra": true
+    },
+    {
+     "label": "Ritardo anticipo per battito cil. 4",
+     "unit": "°",
+     "did": "E019",
+     "formula": "byte(24)*0.75-191.25",
+     "valid": "byte(24)*0.75-191.25>=-191.25 && byte(24)*0.75-191.25<=0",
+     "decimals": 1,
+     "extra": true
+    },
+    {
+     "label": "Tensione batteria all'accensione",
+     "unit": "V",
+     "did": "E001",
+     "formula": "(byte(5)*17.37)/255",
+     "valid": "(byte(5)*17.37)/255>0 && (byte(5)*17.37)/255<=17.37",
+     "decimals": 2,
+     "extra": true
+    }
+   ]
+  },
+  {
+   "brand": "Hyundai",
+   "model": "Ioniq Hybrid",
+   "ecu": {
+    "name": "Cambio",
+    "address": "7E1",
+    "tx": "7E1",
+    "rx": "7E9",
+    "params": [
+     {
+      "label": "Marcia inserita",
+      "unit": "",
+      "did": "01A4",
+      "formula": "(byte(23)-floor(byte(23)/16)*16)",
+      "values": {
+       "1": "1",
+       "2": "2",
+       "3": "3",
+       "4": "4",
+       "5": "5",
+       "6": "6",
+       "7": "7",
+       "8": "8"
+      }
+     },
+     {
+      "label": "Marcia successiva",
+      "unit": "",
+      "did": "01A4",
+      "formula": "(byte(24)-floor(byte(24)/16)*16)",
+      "valid": "(byte(24)-floor(byte(24)/16)*16)<=15 && (byte(24)-floor(byte(24)/16)*16)>=1 && (byte(24)-floor(byte(24)/16)*16)<=10",
+      "extra": true
+     },
+     {
+      "label": "Temperatura frizione 1",
+      "unit": "°C",
+      "did": "01A4",
+      "formula": "(byte(29)*256+byte(30))*2-40",
+      "valid": "(byte(29)*256+byte(30))*2-40>=-40 && (byte(29)*256+byte(30))*2-40<=300"
+     },
+     {
+      "label": "Temperatura frizione 2",
+      "unit": "°C",
+      "did": "01A4",
+      "formula": "(byte(31)*256+byte(32))*2-40",
+      "valid": "(byte(31)*256+byte(32))*2-40>=-40 && (byte(31)*256+byte(32))*2-40<=300"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Hyundai",
+   "model": "Ioniq Hybrid",
+   "ecu": {
+    "name": "Motore elettrico (MCU)",
+    "address": "7E3",
+    "tx": "7E3",
+    "rx": "7EB",
+    "fuels": [
+     "ibrida",
+     "mild hybrid",
+     "plug-in hybrid"
+    ],
+    "params": [
+     {
+      "label": "Giri motore elettrico",
+      "unit": "giri/min",
+      "lid": "02",
+      "formula": "s16(byte(5)*256+byte(4))",
+      "valid": "s16(byte(5)*256+byte(4))>=-32768 && s16(byte(5)*256+byte(4))<=32767"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Hyundai",
+   "model": "Ioniq Hybrid",
+   "ecu": {
+    "name": "Batteria di trazione (BMS)",
+    "address": "7E4",
+    "tx": "7E4",
+    "rx": "7EC",
+    "params": [
+     {
+      "label": "Carica batteria di trazione",
+      "unit": "%",
+      "did": "0105",
+      "formula": "(byte(31))/2",
+      "valid": "(byte(31))/2<=100",
+      "decimals": 1
+     },
+     {
+      "label": "Carica batteria mostrata sul quadro",
+      "unit": "%",
+      "did": "0101",
+      "formula": "(byte(4))/2",
+      "valid": "(byte(4))/2>0 && (byte(4))/2<=100",
+      "decimals": 1
+     },
+     {
+      "label": "Corrente batteria di trazione",
+      "unit": "A",
+      "did": "0101",
+      "formula": "(s16(byte(10)*256+byte(11)))/10",
+      "valid": "(s16(byte(10)*256+byte(11)))/10>=-3276.8 && (s16(byte(10)*256+byte(11)))/10<=3276.7",
+      "decimals": 1
+     },
+     {
+      "label": "Giri motore elettrico",
+      "unit": "giri/min",
+      "did": "0101",
+      "formula": "s16(byte(53)*256+byte(54))",
+      "valid": "s16(byte(53)*256+byte(54))>=-32768 && s16(byte(53)*256+byte(54))<=32767",
+      "extra": true
+     },
+     {
+      "label": "Giri motore elettrico (2)",
+      "unit": "giri/min",
+      "did": "0101",
+      "formula": "s16(byte(55)*256+byte(56))",
+      "valid": "s16(byte(55)*256+byte(56))>=-32768 && s16(byte(55)*256+byte(56))<=32767",
+      "extra": true
+     },
+     {
+      "label": "Potenza di ricarica ammessa",
+      "unit": "kW",
+      "did": "0101",
+      "formula": "(byte(5)*256+byte(6))/100",
+      "valid": "(byte(5)*256+byte(6))/100<=655.35",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Potenza di scarica ammessa",
+      "unit": "kW",
+      "did": "0101",
+      "formula": "(byte(7)*256+byte(8))/100",
+      "valid": "(byte(7)*256+byte(8))/100<=655.35",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Resistenza di isolamento",
+      "unit": "kΩ",
+      "did": "0101",
+      "formula": "byte(57)*256+byte(58)",
+      "valid": "byte(57)*256+byte(58)<=65535"
+     },
+     {
+      "label": "Salute batteria di trazione",
+      "unit": "%",
+      "did": "0105",
+      "formula": "(byte(25)*256+byte(26))/10",
+      "valid": "(byte(25)*256+byte(26))/10>0 && (byte(25)*256+byte(26))/10<=100",
+      "decimals": 1,
+      "slow": true
+     },
+     {
+      "label": "Temperatura batteria (max)",
+      "unit": "°C",
+      "did": "0101",
+      "formula": "s8(byte(14))",
+      "valid": "s8(byte(14))>=-127 && s8(byte(14))<=127"
+     },
+     {
+      "label": "Temperatura batteria (min)",
+      "unit": "°C",
+      "did": "0101",
+      "formula": "s8(byte(15))",
+      "valid": "s8(byte(15))>=-127 && s8(byte(15))<=127"
+     },
+     {
+      "label": "Temperatura modulo 1",
+      "unit": "°C",
+      "did": "0101",
+      "formula": "s8(byte(16))",
+      "valid": "s8(byte(16))>=-127 && s8(byte(16))<=127",
+      "extra": true
+     },
+     {
+      "label": "Temperatura modulo 12",
+      "unit": "°C",
+      "did": "0105",
+      "formula": "s8(byte(15))",
+      "valid": "s8(byte(15))>=-40 && s8(byte(15))<=80",
+      "extra": true
+     },
+     {
+      "label": "Temperatura modulo 2",
+      "unit": "°C",
+      "did": "0101",
+      "formula": "s8(byte(17))",
+      "valid": "s8(byte(17))>=-127 && s8(byte(17))<=127",
+      "extra": true
+     },
+     {
+      "label": "Temperatura modulo 3",
+      "unit": "°C",
+      "did": "0101",
+      "formula": "s8(byte(18))",
+      "valid": "s8(byte(18))>=-127 && s8(byte(18))<=127",
+      "extra": true
+     },
+     {
+      "label": "Temperatura modulo 4",
+      "unit": "°C",
+      "did": "0101",
+      "formula": "s8(byte(19))",
+      "valid": "s8(byte(19))>=-127 && s8(byte(19))<=127",
+      "extra": true
+     },
+     {
+      "label": "Temperatura modulo 9",
+      "unit": "°C",
+      "did": "0105",
+      "formula": "s8(byte(12))",
+      "valid": "s8(byte(12))>=-40 && s8(byte(12))<=80",
+      "extra": true
+     },
+     {
+      "label": "Temperatura riscaldatore batteria 1",
+      "unit": "°C",
+      "did": "0105",
+      "formula": "s8(byte(23))",
+      "valid": "s8(byte(23))>=-127 && s8(byte(23))<=127",
+      "extra": true
+     },
+     {
+      "label": "Tensione batteria di trazione",
+      "unit": "V",
+      "did": "0101",
+      "formula": "(byte(12)*256+byte(13))/10",
+      "valid": "(byte(12)*256+byte(13))/10<=6553.5",
+      "decimals": 2
+     },
+     {
+      "label": "Tensione cella più alta",
+      "unit": "V",
+      "lid": "01",
+      "formula": "(byte(23))/50",
+      "valid": "(byte(23))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione cella più bassa",
+      "unit": "V",
+      "lid": "01",
+      "formula": "(byte(25))/50",
+      "valid": "(byte(25))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione condensatore inverter",
+      "unit": "V",
+      "did": "0101",
+      "formula": "byte(51)*256+byte(52)",
+      "valid": "byte(51)*256+byte(52)<=65535",
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 1",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(4))/50",
+      "valid": "(byte(4))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 10",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(13))/50",
+      "valid": "(byte(13))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 11",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(14))/50",
+      "valid": "(byte(14))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 12",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(15))/50",
+      "valid": "(byte(15))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 13",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(16))/50",
+      "valid": "(byte(16))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 14",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(17))/50",
+      "valid": "(byte(17))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 15",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(18))/50",
+      "valid": "(byte(18))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 16",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(19))/50",
+      "valid": "(byte(19))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 17",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(20))/50",
+      "valid": "(byte(20))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 18",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(21))/50",
+      "valid": "(byte(21))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 19",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(22))/50",
+      "valid": "(byte(22))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 2",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(5))/50",
+      "valid": "(byte(5))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 20",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(23))/50",
+      "valid": "(byte(23))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 21",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(24))/50",
+      "valid": "(byte(24))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 22",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(25))/50",
+      "valid": "(byte(25))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 23",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(26))/50",
+      "valid": "(byte(26))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 24",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(27))/50",
+      "valid": "(byte(27))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 25",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(28))/50",
+      "valid": "(byte(28))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 26",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(29))/50",
+      "valid": "(byte(29))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 27",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(30))/50",
+      "valid": "(byte(30))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 28",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(31))/50",
+      "valid": "(byte(31))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 29",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(32))/50",
+      "valid": "(byte(32))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 3",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(6))/50",
+      "valid": "(byte(6))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 30",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(33))/50",
+      "valid": "(byte(33))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 31",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(34))/50",
+      "valid": "(byte(34))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 32",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(35))/50",
+      "valid": "(byte(35))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 33",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(4))/50",
+      "valid": "(byte(4))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 34",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(5))/50",
+      "valid": "(byte(5))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 35",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(6))/50",
+      "valid": "(byte(6))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 36",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(7))/50",
+      "valid": "(byte(7))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 37",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(8))/50",
+      "valid": "(byte(8))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 38",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(9))/50",
+      "valid": "(byte(9))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 39",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(10))/50",
+      "valid": "(byte(10))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 4",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(7))/50",
+      "valid": "(byte(7))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 40",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(11))/50",
+      "valid": "(byte(11))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 41",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(12))/50",
+      "valid": "(byte(12))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 42",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(13))/50",
+      "valid": "(byte(13))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 43",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(14))/50",
+      "valid": "(byte(14))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 44",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(15))/50",
+      "valid": "(byte(15))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 45",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(16))/50",
+      "valid": "(byte(16))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 46",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(17))/50",
+      "valid": "(byte(17))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 47",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(18))/50",
+      "valid": "(byte(18))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 48",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(19))/50",
+      "valid": "(byte(19))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 49",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(20))/50",
+      "valid": "(byte(20))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 5",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(8))/50",
+      "valid": "(byte(8))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 50",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(21))/50",
+      "valid": "(byte(21))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 51",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(22))/50",
+      "valid": "(byte(22))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 52",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(23))/50",
+      "valid": "(byte(23))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 53",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(24))/50",
+      "valid": "(byte(24))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 54",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(25))/50",
+      "valid": "(byte(25))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 55",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(26))/50",
+      "valid": "(byte(26))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 56",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(27))/50",
+      "valid": "(byte(27))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 57",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(28))/50",
+      "valid": "(byte(28))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 58",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(29))/50",
+      "valid": "(byte(29))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 59",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(30))/50",
+      "valid": "(byte(30))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 6",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(9))/50",
+      "valid": "(byte(9))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 60",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(31))/50",
+      "valid": "(byte(31))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 61",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(32))/50",
+      "valid": "(byte(32))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 62",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(33))/50",
+      "valid": "(byte(33))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 63",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(34))/50",
+      "valid": "(byte(34))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 64",
+      "unit": "V",
+      "lid": "03",
+      "formula": "(byte(35))/50",
+      "valid": "(byte(35))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 65",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(4))/50",
+      "valid": "(byte(4))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 66",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(5))/50",
+      "valid": "(byte(5))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 67",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(6))/50",
+      "valid": "(byte(6))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 68",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(7))/50",
+      "valid": "(byte(7))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 69",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(8))/50",
+      "valid": "(byte(8))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 7",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(10))/50",
+      "valid": "(byte(10))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 70",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(9))/50",
+      "valid": "(byte(9))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 71",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(10))/50",
+      "valid": "(byte(10))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 72",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(11))/50",
+      "valid": "(byte(11))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 73",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(12))/50",
+      "valid": "(byte(12))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 74",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(13))/50",
+      "valid": "(byte(13))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 75",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(14))/50",
+      "valid": "(byte(14))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 76",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(15))/50",
+      "valid": "(byte(15))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 77",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(16))/50",
+      "valid": "(byte(16))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 78",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(17))/50",
+      "valid": "(byte(17))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 79",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(18))/50",
+      "valid": "(byte(18))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 8",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(11))/50",
+      "valid": "(byte(11))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 80",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(19))/50",
+      "valid": "(byte(19))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 81",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(20))/50",
+      "valid": "(byte(20))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 82",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(21))/50",
+      "valid": "(byte(21))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 83",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(22))/50",
+      "valid": "(byte(22))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 84",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(23))/50",
+      "valid": "(byte(23))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 85",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(24))/50",
+      "valid": "(byte(24))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 86",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(25))/50",
+      "valid": "(byte(25))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 87",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(26))/50",
+      "valid": "(byte(26))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 88",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(27))/50",
+      "valid": "(byte(27))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 89",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(28))/50",
+      "valid": "(byte(28))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 9",
+      "unit": "V",
+      "lid": "02",
+      "formula": "(byte(12))/50",
+      "valid": "(byte(12))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 90",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(29))/50",
+      "valid": "(byte(29))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 91",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(30))/50",
+      "valid": "(byte(30))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 92",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(31))/50",
+      "valid": "(byte(31))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 93",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(32))/50",
+      "valid": "(byte(32))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 94",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(33))/50",
+      "valid": "(byte(33))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 95",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(34))/50",
+      "valid": "(byte(34))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 96",
+      "unit": "V",
+      "did": "0104",
+      "formula": "(byte(35))/50",
+      "valid": "(byte(35))/50<=5.1",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 97",
+      "unit": "V",
+      "did": "0105",
+      "formula": "(byte(34))/50",
+      "valid": "(byte(34))/50>=2.8 && (byte(34))/50<=4.2",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 98",
+      "unit": "V",
+      "did": "0105",
+      "formula": "(byte(35))/50",
+      "valid": "(byte(35))/50>=2.8 && (byte(35))/50<=4.2",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Ventola batteria",
+      "unit": "Hz",
+      "did": "0101",
+      "formula": "byte(28)",
+      "valid": "byte(28)<=255"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Hyundai",
+   "model": "Ioniq Hybrid",
+   "ecu": {
+    "name": "Centralina [7E6]",
+    "address": "7E6",
+    "tx": "7E6",
+    "rx": "7EE",
+    "params": [
+     {
+      "label": "Temperatura esterna",
+      "unit": "°C",
+      "lid": "80",
+      "formula": "(byte(12))/2-40",
+      "valid": "(byte(12))/2-40>=-40 && (byte(12))/2-40<=87.5",
+      "decimals": 1
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Hyundai",
+   "model": "Veloster (II)",
+   "ecu": {
+    "name": "Scatola fusibili (IGPM)",
+    "address": "770",
+    "tx": "770",
+    "rx": "778",
+    "params": [
+     {
+      "label": "Bagagliaio aperto",
+      "unit": "",
+      "did": "BC03",
+      "formula": "floor(byte(4)/128)",
+      "valid": "floor(byte(4)/128)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "Cintura post. centrale allacciata",
+      "unit": "",
+      "did": "BC04",
+      "formula": "(floor(byte(6)/8)-floor(byte(6)/16)*2)",
+      "valid": "(floor(byte(6)/8)-floor(byte(6)/16)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "Porta passeggero aperta",
+      "unit": "",
+      "did": "BC03",
+      "formula": "(floor(byte(4)/16)-floor(byte(4)/32)*2)",
+      "valid": "(floor(byte(4)/16)-floor(byte(4)/32)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "Porta post. DX aperta",
+      "unit": "",
+      "did": "BC03",
+      "formula": "(floor(byte(4)/4)-floor(byte(4)/8)*2)",
+      "valid": "(floor(byte(4)/4)-floor(byte(4)/8)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "Porta post. SX aperta",
+      "unit": "",
+      "did": "BC03",
+      "formula": "(byte(4)-floor(byte(4)/2)*2)",
+      "valid": "(byte(4)-floor(byte(4)/2)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "Retromarcia inserita",
+      "unit": "",
+      "did": "BC04",
+      "formula": "(floor(byte(4)/16)-floor(byte(4)/32)*2)",
+      "valid": "(floor(byte(4)/16)-floor(byte(4)/32)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Hyundai",
+   "model": "Veloster (II)",
+   "ecu": {
+    "name": "Body Computer",
+    "address": "7A0",
+    "tx": "7A0",
+    "rx": "7A8",
+    "params": [
+     {
+      "label": "Pressione gomma ant. SX",
+      "unit": "bar",
+      "did": "C00B",
+      "formula": "((byte(4))/5)*0.0689476",
+      "valid": "(byte(4))/5>0 && (byte(4))/5<=51",
+      "decimals": 2
+     },
+     {
+      "label": "Sensore parcheggio post. centrale DX",
+      "unit": "",
+      "did": "B009",
+      "formula": "byte(5)",
+      "valid": "byte(5)<=255",
+      "extra": true
+     },
+     {
+      "label": "Sensore parcheggio post. centrale SX",
+      "unit": "",
+      "did": "B009",
+      "formula": "byte(4)",
+      "valid": "byte(4)<=255",
+      "extra": true
+     },
+     {
+      "label": "Temperatura gomma ant. SX",
+      "unit": "°C",
+      "did": "C00B",
+      "formula": "byte(5)-50",
+      "valid": "byte(5)-50>-50 && byte(5)-50<205 && byte(5)-50>=-50 && byte(5)-50<=205"
+     },
+     {
+      "label": "Volante riscaldato acceso",
+      "unit": "",
+      "did": "B00C",
+      "formula": "(floor(byte(4)/32)-floor(byte(4)/64)*2)",
+      "valid": "(floor(byte(4)/32)-floor(byte(4)/64)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Hyundai",
+   "model": "Veloster (II)",
+   "ecu": {
+    "name": "Climatizzatore",
+    "address": "7B3",
+    "tx": "7B3",
+    "rx": "7BB",
+    "params": [
+     {
+      "label": "Temperatura abitacolo",
+      "unit": "°C",
+      "did": "0100",
+      "formula": "(byte(5))/2-40",
+      "valid": "(byte(5))/2-40>=-40 && (byte(5))/2-40<=80",
+      "decimals": 1
+     },
+     {
+      "label": "Temperatura esterna",
+      "unit": "°C",
+      "did": "0100",
+      "formula": "(byte(6))/2-40",
+      "valid": "(byte(6))/2-40>=-40 && (byte(6))/2-40<=80",
+      "decimals": 1
+     },
+     {
+      "label": "Velocità veicolo",
+      "unit": "km/h",
+      "did": "0100",
+      "formula": "byte(29)",
+      "valid": "byte(29)<=255"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Hyundai",
+   "model": "Veloster (II)",
+   "ecu": {
+    "name": "Quadro Strumenti",
+    "address": "7C6",
+    "tx": "7C6",
+    "rx": "7CE",
+    "params": [
+     {
+      "label": "Livello carburante",
+      "unit": "L",
+      "did": "B002",
+      "formula": "(byte(4))/2",
+      "valid": "(byte(4))/2<127.5 && (byte(4))/2<=127.5",
+      "decimals": 1
+     },
+     {
+      "label": "Tensione quadro strumenti",
+      "unit": "V",
+      "did": "B002",
+      "formula": "(byte(5))/12.8",
+      "valid": "(byte(5))/12.8<=18",
+      "decimals": 2
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Hyundai",
+   "model": "Veloster (II)",
+   "ecu": {
+    "name": "ABS / ESC",
+    "address": "7D1",
+    "tx": "7D1",
+    "rx": "7D9",
+    "params": [
+     {
+      "label": "Velocità ruota ant. DX",
+      "unit": "km/h",
+      "did": "4000",
+      "formula": "byte(7)",
+      "valid": "byte(7)<=255"
+     },
+     {
+      "label": "Velocità ruota ant. SX",
+      "unit": "km/h",
+      "did": "4000",
+      "formula": "byte(6)",
+      "valid": "byte(6)<=255"
+     },
+     {
+      "label": "Velocità ruota post. DX",
+      "unit": "km/h",
+      "did": "4000",
+      "formula": "byte(9)",
+      "valid": "byte(9)<=255"
+     },
+     {
+      "label": "Velocità ruota post. SX",
+      "unit": "km/h",
+      "did": "4000",
+      "formula": "byte(8)",
+      "valid": "byte(8)<=255"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Hyundai",
+   "model": "Veloster (II)",
+   "ecu": {
+    "name": "Servosterzo",
+    "address": "7D4",
+    "tx": "7D4",
+    "rx": "7DC",
+    "params": [
+     {
+      "label": "Corrente servosterzo",
+      "unit": "A",
+      "did": "0101",
+      "formula": "s8(byte(11))",
+      "valid": "s8(byte(11))>=-128 && s8(byte(11))<=127",
+      "extra": true
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Hyundai",
+   "model": "Veloster (II)",
+   "engineParams": [
+    {
+     "label": "Fasatura albero a camme aspirazione",
+     "unit": "°",
+     "did": "E020",
+     "formula": "(s16(byte(10)*256+byte(9)))/128",
+     "valid": "(s16(byte(10)*256+byte(9)))/128>=-256 && (s16(byte(10)*256+byte(9)))/128<=255",
+     "decimals": 1
+    },
+    {
+     "label": "Fasatura albero a camme scarico",
+     "unit": "°",
+     "did": "E020",
+     "formula": "(s16(byte(12)*256+byte(11)))/128",
+     "valid": "(s16(byte(12)*256+byte(11)))/128>=-256 && (s16(byte(12)*256+byte(11)))/128<=255",
+     "decimals": 1
+    },
+    {
+     "label": "Filtro antiparticolato: rigenerazioni",
+     "unit": "",
+     "did": "E0F2",
+     "formula": "byte(54)*256+byte(55)",
+     "valid": "byte(54)*256+byte(55)<=65535",
+     "slow": true
+    },
+    {
+     "label": "Mancate accensioni cil. 1",
+     "unit": "",
+     "did": "E01D",
+     "formula": "byte(5)*256+byte(4)",
+     "valid": "byte(5)*256+byte(4)<=65535"
+    },
+    {
+     "label": "Mancate accensioni cil. 2",
+     "unit": "",
+     "did": "E01D",
+     "formula": "byte(7)*256+byte(6)",
+     "valid": "byte(7)*256+byte(6)<=65535"
+    },
+    {
+     "label": "Mancate accensioni cil. 3",
+     "unit": "",
+     "did": "E01D",
+     "formula": "byte(9)*256+byte(8)",
+     "valid": "byte(9)*256+byte(8)<=65535"
+    },
+    {
+     "label": "Mancate accensioni cil. 4",
+     "unit": "",
+     "did": "E01D",
+     "formula": "byte(11)*256+byte(10)",
+     "valid": "byte(11)*256+byte(10)<=65535"
+    },
+    {
+     "label": "Mancate accensioni dannose per il catalizzatore cil. 1",
+     "unit": "",
+     "did": "E01D",
+     "formula": "byte(21)*256+byte(20)",
+     "valid": "byte(21)*256+byte(20)<=65535"
+    },
+    {
+     "label": "Mancate accensioni dannose per il catalizzatore cil. 2",
+     "unit": "",
+     "did": "E01D",
+     "formula": "byte(23)*256+byte(22)",
+     "valid": "byte(23)*256+byte(22)<=65535"
+    },
+    {
+     "label": "Mancate accensioni dannose per il catalizzatore cil. 3",
+     "unit": "",
+     "did": "E01D",
+     "formula": "byte(25)*256+byte(24)",
+     "valid": "byte(25)*256+byte(24)<=65535"
+    },
+    {
+     "label": "Mancate accensioni dannose per il catalizzatore cil. 4",
+     "unit": "",
+     "did": "E01D",
+     "formula": "byte(27)*256+byte(26)",
+     "valid": "byte(27)*256+byte(26)<=65535"
+    },
+    {
+     "label": "Pressione gas del clima",
+     "unit": "bar",
+     "did": "E014",
+     "formula": "(byte(14)*13.79)*0.01",
+     "valid": "byte(14)*13.79<=3516.45",
+     "decimals": 2
+    }
+   ]
+  },
+  {
    "brand": "Lexus",
    "model": "RX (AL30)",
    "ecu": {
@@ -242984,6 +247897,984 @@
    }
   },
   {
+   "brand": "Lexus",
+   "model": "GS (L10)",
+   "ecu": {
+    "name": "ABS / VSC",
+    "address": "7B0",
+    "tx": "7B0",
+    "rx": "7B8",
+    "params": [
+     {
+      "label": "ABS in azione ruota ant. DX",
+      "unit": "",
+      "lid": "5F",
+      "formula": "floor(byte(0)/128)",
+      "valid": "floor(byte(0)/128)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "ABS in azione ruota ant. SX",
+      "unit": "",
+      "lid": "5F",
+      "formula": "(floor(byte(0)/64)-floor(byte(0)/128)*2)",
+      "valid": "(floor(byte(0)/64)-floor(byte(0)/128)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "ABS in azione ruota post. DX",
+      "unit": "",
+      "lid": "5F",
+      "formula": "(floor(byte(0)/32)-floor(byte(0)/64)*2)",
+      "valid": "(floor(byte(0)/32)-floor(byte(0)/64)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "ABS in azione ruota post. SX",
+      "unit": "",
+      "lid": "5F",
+      "formula": "(floor(byte(0)/16)-floor(byte(0)/32)*2)",
+      "valid": "(floor(byte(0)/16)-floor(byte(0)/32)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "Accelerazione laterale",
+      "unit": "m/s²",
+      "lid": "47",
+      "formula": "((s8(byte(0)))/50)*9.80665",
+      "valid": "(s8(byte(0)))/50>=-2.5 && (s8(byte(0)))/50<=2.5",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Accelerazione longitudinale",
+      "unit": "m/s²",
+      "lid": "47",
+      "formula": "((s8(byte(1)))/50)*9.80665",
+      "valid": "(s8(byte(1)))/50>=-2.5 && (s8(byte(1)))/50<=2.5",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Accelerazione ruota ant. DX",
+      "unit": "m/s²",
+      "lid": "42",
+      "formula": "s8(byte(0))*1.56906",
+      "valid": "s8(byte(0))*1.56906>=-200.83 && s8(byte(0))*1.56906<=199.27",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Accelerazione ruota ant. SX",
+      "unit": "m/s²",
+      "lid": "42",
+      "formula": "s8(byte(1))*1.56906",
+      "valid": "s8(byte(1))*1.56906>=-200.83 && s8(byte(1))*1.56906<=199.27",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Accelerazione ruota post. DX",
+      "unit": "m/s²",
+      "lid": "42",
+      "formula": "s8(byte(2))*1.56906",
+      "valid": "s8(byte(2))*1.56906>=-200.83 && s8(byte(2))*1.56906<=199.27",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Accelerazione ruota post. SX",
+      "unit": "m/s²",
+      "lid": "42",
+      "formula": "s8(byte(3))*1.56906",
+      "valid": "s8(byte(3))*1.56906>=-200.83 && s8(byte(3))*1.56906<=199.27",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Angolo volante",
+      "unit": "°",
+      "lid": "47",
+      "formula": "(byte(3)*256+byte(4))/10-3276.8",
+      "valid": "(byte(3)*256+byte(4))/10-3276.8>=-3276 && (byte(3)*256+byte(4))/10-3276.8<=3276",
+      "decimals": 1
+     },
+     {
+      "label": "Avviso livello liquido freni",
+      "unit": "",
+      "lid": "1D",
+      "formula": "(floor(byte(0)/64)-floor(byte(0)/128)*2)",
+      "valid": "(floor(byte(0)/64)-floor(byte(0)/128)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      }
+     },
+     {
+      "label": "Cicalino",
+      "unit": "",
+      "lid": "3D",
+      "formula": "(floor(byte(0)/16)-floor(byte(0)/32)*2)",
+      "valid": "(floor(byte(0)/16)-floor(byte(0)/32)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      }
+     },
+     {
+      "label": "Controllo trazione in azione",
+      "unit": "",
+      "lid": "5A",
+      "formula": "floor(byte(0)/128)",
+      "valid": "floor(byte(0)/128)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "Decelerazione",
+      "unit": "m/s²",
+      "lid": "05",
+      "formula": "(byte(0)*36.36)/255-18.18",
+      "valid": "(byte(0)*36.36)/255-18.18>=-18.18 && (byte(0)*36.36)/255-18.18<=18.18",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "ESP in azione ruota ant. DX",
+      "unit": "",
+      "lid": "5A",
+      "formula": "floor(byte(1)/128)",
+      "valid": "floor(byte(1)/128)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "ESP in azione ruota ant. SX",
+      "unit": "",
+      "lid": "5A",
+      "formula": "(floor(byte(1)/64)-floor(byte(1)/128)*2)",
+      "valid": "(floor(byte(1)/64)-floor(byte(1)/128)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "ESP in azione ruota post. DX",
+      "unit": "",
+      "lid": "5A",
+      "formula": "(floor(byte(1)/32)-floor(byte(1)/64)*2)",
+      "valid": "(floor(byte(1)/32)-floor(byte(1)/64)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "ESP in azione ruota post. SX",
+      "unit": "",
+      "lid": "5A",
+      "formula": "(floor(byte(1)/16)-floor(byte(1)/32)*2)",
+      "valid": "(floor(byte(1)/16)-floor(byte(1)/32)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "Modalità ispezione",
+      "unit": "",
+      "lid": "A6",
+      "formula": "floor(byte(0)/128)",
+      "valid": "floor(byte(0)/128)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      }
+     },
+     {
+      "label": "Pedale del freno premuto",
+      "unit": "",
+      "lid": "1F",
+      "formula": "floor(byte(0)/128)",
+      "valid": "floor(byte(0)/128)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "Relè luci stop",
+      "unit": "",
+      "lid": "3C",
+      "formula": "floor(byte(0)/128)",
+      "valid": "floor(byte(0)/128)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      }
+     },
+     {
+      "label": "Spia ABS accesa",
+      "unit": "",
+      "lid": "3D",
+      "formula": "floor(byte(0)/128)",
+      "valid": "floor(byte(0)/128)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      }
+     },
+     {
+      "label": "Spia controllo trazione accesa",
+      "unit": "",
+      "lid": "3D",
+      "formula": "(floor(byte(0)/32)-floor(byte(0)/64)*2)",
+      "valid": "(floor(byte(0)/32)-floor(byte(0)/64)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "Spia freni accesa",
+      "unit": "",
+      "lid": "3D",
+      "formula": "(floor(byte(0)/64)-floor(byte(0)/128)*2)",
+      "valid": "(floor(byte(0)/64)-floor(byte(0)/128)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "Velocità di imbardata",
+      "unit": "°/s",
+      "lid": "47",
+      "formula": "byte(2)-128",
+      "valid": "byte(2)-128>=-128 && byte(2)-128<=127"
+     },
+     {
+      "label": "Velocità di imbardata (2)",
+      "unit": "°/s",
+      "lid": "06",
+      "formula": "byte(1)-128",
+      "valid": "byte(1)-128>=-128 && byte(1)-128<=127",
+      "extra": true
+     },
+     {
+      "label": "Velocità ruota ant. DX",
+      "unit": "km/h",
+      "lid": "03",
+      "formula": "(byte(0)*256)/200",
+      "valid": "(byte(0)*256)/200<=326.4",
+      "decimals": 1
+     },
+     {
+      "label": "Velocità ruota ant. SX",
+      "unit": "km/h",
+      "lid": "03",
+      "formula": "(byte(1)*256)/200",
+      "valid": "(byte(1)*256)/200<=326.4",
+      "decimals": 1
+     },
+     {
+      "label": "Velocità ruota post. DX",
+      "unit": "km/h",
+      "lid": "03",
+      "formula": "(byte(2)*256)/200",
+      "valid": "(byte(2)*256)/200<=326.4",
+      "decimals": 1
+     },
+     {
+      "label": "Velocità ruota post. SX",
+      "unit": "km/h",
+      "lid": "03",
+      "formula": "(byte(3)*256)/200",
+      "valid": "(byte(3)*256)/200<=326.4",
+      "decimals": 1
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Lexus",
+   "model": "GS (L10)",
+   "ecu": {
+    "name": "Quadro Strumenti",
+    "address": "7C0",
+    "tx": "7C0",
+    "rx": "7C8",
+    "params": [
+     {
+      "label": "Pressostato olio",
+      "unit": "",
+      "lid": "12",
+      "formula": "(floor(byte(4)/16)-floor(byte(4)/32)*2)",
+      "valid": "(floor(byte(4)/16)-floor(byte(4)/32)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "Temperatura liquido motore",
+      "unit": "°C",
+      "lid": "23",
+      "formula": "(byte(0))/2",
+      "valid": "(byte(0))/2<=127.5",
+      "decimals": 1
+     },
+     {
+      "label": "Tensione batteria 12 V",
+      "unit": "V",
+      "lid": "13",
+      "formula": "(byte(0))/10",
+      "valid": "(byte(0))/10<=25.5",
+      "decimals": 2
+     },
+     {
+      "label": "Velocità veicolo",
+      "unit": "km/h",
+      "lid": "21",
+      "formula": "byte(0)",
+      "valid": "byte(0)<=255"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Lexus",
+   "model": "GS (L10)",
+   "ecu": {
+    "name": "Climatizzatore",
+    "address": "7C4",
+    "tx": "7C4",
+    "rx": "7CC",
+    "params": [
+     {
+      "label": "Pressione gas clima",
+      "unit": "bar",
+      "lid": "53",
+      "formula": "((byte(0)*375105)/25500-456.68)*0.01",
+      "valid": "(byte(0)*375105)/25500-456.68>=-456.68 && (byte(0)*375105)/25500-456.68<=3294",
+      "decimals": 2
+     },
+     {
+      "label": "Sensore sole lato guida",
+      "unit": "",
+      "lid": "24",
+      "formula": "byte(0)",
+      "valid": "byte(0)<=255",
+      "extra": true
+     },
+     {
+      "label": "Temperatura abitacolo",
+      "unit": "°C",
+      "lid": "21",
+      "formula": "(byte(0)*63.75)/255-6.5",
+      "valid": "(byte(0)*63.75)/255-6.5>=-6.5 && (byte(0)*63.75)/255-6.5<=57.25",
+      "decimals": 1
+     },
+     {
+      "label": "Temperatura esterna",
+      "unit": "°C",
+      "lid": "22",
+      "formula": "(byte(0)*89.25)/255-23.3",
+      "valid": "(byte(0)*89.25)/255-23.3>=-23.3 && (byte(0)*89.25)/255-23.3<=65.95",
+      "decimals": 1
+     },
+     {
+      "label": "Temperatura evaporatore",
+      "unit": "°C",
+      "lid": "4B",
+      "formula": "(byte(0)*89.25)/255-29.7",
+      "valid": "(byte(0)*89.25)/255-29.7>=-29.7 && (byte(0)*89.25)/255-29.7<=59.55",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Temperatura impostata lato guida",
+      "unit": "°C",
+      "lid": "29",
+      "formula": "byte(0)",
+      "valid": "byte(0)<=255",
+      "extra": true
+     },
+     {
+      "label": "Velocità ventilatore abitacolo",
+      "unit": "",
+      "lid": "3C",
+      "formula": "byte(0)",
+      "valid": "byte(0)<=255",
+      "extra": true
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Lexus",
+   "model": "GS (L10)",
+   "ecu": {
+    "name": "Motore: dati del costruttore",
+    "address": "7E0",
+    "tx": "7E0",
+    "rx": "7E8",
+    "params": [
+     {
+      "label": "Comando valvola spurgo canister",
+      "unit": "%",
+      "lid": "03",
+      "formula": "(byte(5)*100)/255",
+      "valid": "(byte(5)*100)/255<=100",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Contachilometri",
+      "unit": "km",
+      "lid": "28",
+      "formula": "byte(0)*65536+byte(1)*256+byte(2)",
+      "valid": "byte(0)*65536+byte(1)*256+byte(2)<16777215 && byte(0)*65536+byte(1)*256+byte(2)<=16777215",
+      "slow": true
+     },
+     {
+      "label": "Convertitore bloccato",
+      "unit": "",
+      "lid": "85",
+      "formula": "floor(byte(1)/128)",
+      "valid": "floor(byte(1)/128)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "Corrente motorino farfalla",
+      "unit": "A",
+      "lid": "41",
+      "formula": "(byte(17)*5)/64",
+      "valid": "(byte(17)*5)/64<=19.9",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Km del viaggio precedente",
+      "unit": "km",
+      "lid": "51",
+      "formula": "(byte(5)*256+byte(6))/100",
+      "valid": "(byte(5)*256+byte(6))/100<=655.35",
+      "decimals": 1
+     },
+     {
+      "label": "Lambda bancata 1 sonda 1",
+      "unit": "",
+      "lid": "04",
+      "formula": "((byte(2)*256+byte(3))*1.99)/65535",
+      "valid": "((byte(2)*256+byte(3))*1.99)/65535<=1.99",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Mancate accensioni cil. 1",
+      "unit": "",
+      "lid": "45",
+      "formula": "byte(3)",
+      "valid": "byte(3)<=255"
+     },
+     {
+      "label": "Mancate accensioni cil. 2",
+      "unit": "",
+      "lid": "45",
+      "formula": "byte(4)",
+      "valid": "byte(4)<=255"
+     },
+     {
+      "label": "Mancate accensioni cil. 3",
+      "unit": "",
+      "lid": "45",
+      "formula": "byte(5)",
+      "valid": "byte(5)<=255"
+     },
+     {
+      "label": "Mancate accensioni cil. 4",
+      "unit": "",
+      "lid": "45",
+      "formula": "byte(6)",
+      "valid": "byte(6)<=255"
+     },
+     {
+      "label": "Mancate accensioni totali",
+      "unit": "",
+      "lid": "45",
+      "formula": "byte(7)",
+      "valid": "byte(7)<=255",
+      "extra": true
+     },
+     {
+      "label": "Marcia inserita",
+      "unit": "",
+      "lid": "85",
+      "formula": "byte(0)",
+      "valid": "byte(0)<=20 && byte(0)>=1 && byte(0)<=10"
+     },
+     {
+      "label": "Temperatura olio cambio",
+      "unit": "°C",
+      "lid": "82",
+      "formula": "(byte(0)*256+byte(1))/256-40",
+      "valid": "(byte(0)*256+byte(1))/256-40>=-40 && (byte(0)*256+byte(1))/256-40<=215",
+      "decimals": 1
+     },
+     {
+      "label": "Temperatura olio variatore di fase",
+      "unit": "°C",
+      "lid": "51",
+      "formula": "byte(7)-40",
+      "valid": "byte(7)-40>=-40 && byte(7)-40<=215"
+     },
+     {
+      "label": "Tensione batteria 12 V",
+      "unit": "V",
+      "lid": "41",
+      "formula": "((byte(7)*256+byte(8))*5)/4096",
+      "valid": "((byte(7)*256+byte(8))*5)/4096<=79.998",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione sensore farfalla 1",
+      "unit": "V",
+      "lid": "41",
+      "formula": "(byte(11)*5)/256",
+      "valid": "(byte(11)*5)/256<=4.98",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione sensore farfalla 2",
+      "unit": "V",
+      "lid": "41",
+      "formula": "(byte(12)*5)/256",
+      "valid": "(byte(12)*5)/256<=4.98",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione sensore pedale acceleratore 1",
+      "unit": "V",
+      "lid": "41",
+      "formula": "(byte(9)*5)/256",
+      "valid": "(byte(9)*5)/256<=4.98",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione sensore pedale acceleratore 2",
+      "unit": "V",
+      "lid": "41",
+      "formula": "(byte(10)*5)/256",
+      "valid": "(byte(10)*5)/256<=4.98",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione sonda lambda bancata 1 sonda 1",
+      "unit": "V",
+      "lid": "04",
+      "formula": "((byte(4)*256+byte(5))*7.99)/65535",
+      "valid": "((byte(4)*256+byte(5))*7.99)/65535<=7.99",
+      "decimals": 2,
+      "extra": true
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Lexus",
+   "model": "GS (L10)",
+   "ecu": {
+    "name": "Pressione pneumatici (TPMS)",
+    "address": "Y2A",
+    "params": [
+     {
+      "label": "Pressione gomma ant. DX",
+      "unit": "bar",
+      "lid": "30",
+      "formula": "(byte(1))/58-0.5",
+      "valid": "(byte(1))/58-0.5>0 && (byte(1))/58-0.5<3.896 && (byte(1))/58-0.5<=3.896",
+      "decimals": 2
+     },
+     {
+      "label": "Pressione gomma ant. SX",
+      "unit": "bar",
+      "lid": "30",
+      "formula": "(byte(0))/58-0.5",
+      "valid": "(byte(0))/58-0.5>0 && (byte(0))/58-0.5<3.896 && (byte(0))/58-0.5<=3.896",
+      "decimals": 2
+     },
+     {
+      "label": "Pressione gomma post. DX",
+      "unit": "bar",
+      "lid": "30",
+      "formula": "(byte(3))/58-0.5",
+      "valid": "(byte(3))/58-0.5>0 && (byte(3))/58-0.5<3.896 && (byte(3))/58-0.5<=3.896",
+      "decimals": 2
+     },
+     {
+      "label": "Pressione gomma post. SX",
+      "unit": "bar",
+      "lid": "30",
+      "formula": "(byte(2))/58-0.5",
+      "valid": "(byte(2))/58-0.5>0 && (byte(2))/58-0.5<3.896 && (byte(2))/58-0.5<=3.896",
+      "decimals": 2
+     },
+     {
+      "label": "Temperatura gomma ant. DX",
+      "unit": "°C",
+      "lid": "16",
+      "formula": "byte(1)-40",
+      "valid": "byte(1)-40>=-20 && byte(1)-40<=150"
+     },
+     {
+      "label": "Temperatura gomma ant. SX",
+      "unit": "°C",
+      "lid": "16",
+      "formula": "byte(0)-40",
+      "valid": "byte(0)-40>=-20 && byte(0)-40<=150"
+     },
+     {
+      "label": "Temperatura gomma post. DX",
+      "unit": "°C",
+      "lid": "16",
+      "formula": "byte(3)-40",
+      "valid": "byte(3)-40>=-20 && byte(3)-40<=150"
+     },
+     {
+      "label": "Temperatura gomma post. SX",
+      "unit": "°C",
+      "lid": "16",
+      "formula": "byte(2)-40",
+      "valid": "byte(2)-40>=-20 && byte(2)-40<=150"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Lexus",
+   "model": "RZ",
+   "ecu": {
+    "name": "Batteria ibrida",
+    "address": "747",
+    "tx": "747",
+    "rx": "74F",
+    "fuels": [
+     "diesel mild hybrid",
+     "elettrica",
+     "ibrida",
+     "mild hybrid",
+     "plug-in hybrid"
+    ],
+    "params": [
+     {
+      "label": "Tensione modulo 1",
+      "unit": "V",
+      "did": "182E",
+      "formula": "(byte(0)*256+byte(1))/13107",
+      "valid": "(byte(0)*256+byte(1))/13107<=5",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione modulo 2",
+      "unit": "V",
+      "did": "182E",
+      "formula": "(byte(2)*256+byte(3))/13107",
+      "valid": "(byte(2)*256+byte(3))/13107<=5",
+      "decimals": 2,
+      "extra": true
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Lexus",
+   "model": "RZ",
+   "ecu": {
+    "name": "ABS / VSC",
+    "address": "7B0",
+    "tx": "7B0",
+    "rx": "7B8",
+    "params": [
+     {
+      "label": "Temperatura sensore pompa freni",
+      "unit": "°C",
+      "did": "1006",
+      "formula": "byte(0)-80",
+      "valid": "byte(0)-80>=-20 && byte(0)-80<=100"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Lexus",
+   "model": "RZ",
+   "ecu": {
+    "name": "Sterzo",
+    "address": "7B3",
+    "tx": "7B3",
+    "rx": "7BB",
+    "params": [
+     {
+      "label": "Angolo volante",
+      "unit": "°",
+      "did": "1004",
+      "formula": "(s16(byte(0)*256+byte(1)))*1.5",
+      "valid": "(s16(byte(0)*256+byte(1)))*1.5>=-410 && (s16(byte(0)*256+byte(1)))*1.5<=410",
+      "decimals": 1
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Lexus",
+   "model": "RZ",
+   "ecu": {
+    "name": "Quadro Strumenti",
+    "address": "7C0",
+    "tx": "7C0",
+    "rx": "7C8",
+    "params": [
+     {
+      "label": "Tensione batteria 12 V",
+      "unit": "V",
+      "did": "1021",
+      "formula": "(byte(0))/10",
+      "valid": "(byte(0))/10>0 && (byte(0))/10<=20",
+      "decimals": 2
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Lexus",
+   "model": "RZ",
+   "ecu": {
+    "name": "Sistema Ibrido",
+    "address": "7D2",
+    "tx": "7D2",
+    "rx": "7DA",
+    "params": [
+     {
+      "label": "Carica batteria di trazione",
+      "unit": "%",
+      "did": "1F5B",
+      "formula": "(byte(0)*100)/255",
+      "valid": "(byte(0)*100)/255<=100",
+      "decimals": 1
+     },
+     {
+      "label": "Coppia motore elettrico",
+      "unit": "Nm",
+      "did": "10A1",
+      "formula": "(byte(6)*256+byte(7))/8-4096",
+      "valid": "(byte(6)*256+byte(7))/8-4096>=-4096 && (byte(6)*256+byte(7))/8-4096<=4095",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Coppia motore elettrico posteriore",
+      "unit": "Nm",
+      "did": "10A2",
+      "formula": "(byte(6)*256+byte(7))/8-4096",
+      "valid": "(byte(6)*256+byte(7))/8-4096>=-4096 && (byte(6)*256+byte(7))/8-4096<=4095",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Corrente batteria 12 V",
+      "unit": "A",
+      "did": "15F7",
+      "formula": "((byte(0)*256+byte(1))*38.147)/10000-125",
+      "valid": "((byte(0)*256+byte(1))*38.147)/10000-125>=-125 && ((byte(0)*256+byte(1))*38.147)/10000-125<=124",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Corrente batteria di trazione",
+      "unit": "A",
+      "did": "1F9A",
+      "formula": "(s16(byte(4)*256+byte(5)))/10",
+      "valid": "(s16(byte(4)*256+byte(5)))/10>=-3276.8 && (s16(byte(4)*256+byte(5)))/10<=3276.7",
+      "decimals": 1
+     },
+     {
+      "label": "Giri motore elettrico",
+      "unit": "giri/min",
+      "did": "10A1",
+      "formula": "byte(0)*256+byte(1)-32768",
+      "valid": "byte(0)*256+byte(1)-32768>=-32768 && byte(0)*256+byte(1)-32768<=32767",
+      "extra": true
+     },
+     {
+      "label": "Posizione pedale acceleratore 1",
+      "unit": "%",
+      "did": "1F49",
+      "formula": "(byte(0)*100)/255",
+      "valid": "(byte(0)*100)/255<=100",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Posizione pedale acceleratore 2",
+      "unit": "%",
+      "did": "1F4A",
+      "formula": "(byte(0)*100)/255",
+      "valid": "(byte(0)*100)/255<=100",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Temperatura batteria (max)",
+      "unit": "°C",
+      "did": "1829",
+      "formula": "byte(0)-50",
+      "valid": "byte(0)-50>=-50 && byte(0)-50<=205"
+     },
+     {
+      "label": "Temperatura batteria (min)",
+      "unit": "°C",
+      "did": "182A",
+      "formula": "byte(0)-50",
+      "valid": "byte(0)-50>=-50 && byte(0)-50<=205"
+     },
+     {
+      "label": "Temperatura batteria 12 V",
+      "unit": "°C",
+      "did": "15F8",
+      "formula": "(byte(0)*256+byte(1))/10-40",
+      "valid": "(byte(0)*256+byte(1))/10-40>=-40 && (byte(0)*256+byte(1))/10-40<=6513.5",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Temperatura esterna",
+      "unit": "°C",
+      "did": "1F46",
+      "formula": "byte(0)-40",
+      "valid": "byte(0)-40>-40 && byte(0)-40>=-40 && byte(0)-40<=215"
+     },
+     {
+      "label": "Temperatura inverter",
+      "unit": "°C",
+      "did": "10B2",
+      "formula": "byte(0)-40",
+      "valid": "byte(0)-40<=100",
+      "extra": true
+     },
+     {
+      "label": "Temperatura liquido inverter motore posteriore",
+      "unit": "°C",
+      "did": "10A6",
+      "formula": "byte(0)-40",
+      "valid": "byte(0)-40>=-40 && byte(0)-40<=215"
+     },
+     {
+      "label": "Temperatura massima inverter motore",
+      "unit": "°C",
+      "did": "10A6",
+      "formula": "byte(2)-40",
+      "valid": "byte(2)-40>=-40 && byte(2)-40<=215"
+     },
+     {
+      "label": "Tensione batteria 12 V",
+      "unit": "V",
+      "did": "15EE",
+      "formula": "byte(0)*0.31448+0.0125",
+      "valid": "byte(0)*0.31448+0.0125<=80.2",
+      "decimals": 2
+     },
+     {
+      "label": "Tensione batteria di trazione",
+      "unit": "V",
+      "did": "1F9A",
+      "formula": "((byte(2)*256+byte(3))*156.25)/10000",
+      "valid": "((byte(2)*256+byte(3))*156.25)/10000<=1023",
+      "decimals": 2
+     },
+     {
+      "label": "Velocità ruota ant. DX",
+      "unit": "km/h",
+      "did": "1075",
+      "formula": "(byte(0)*256+byte(1))/100-327.68",
+      "valid": "(byte(0)*256+byte(1))/100-327.68>=-327.68 && (byte(0)*256+byte(1))/100-327.68<=327.67",
+      "decimals": 1
+     },
+     {
+      "label": "Velocità ruota ant. SX",
+      "unit": "km/h",
+      "did": "1075",
+      "formula": "(byte(2)*256+byte(3))/100-327.68",
+      "valid": "(byte(2)*256+byte(3))/100-327.68>=-327.68 && (byte(2)*256+byte(3))/100-327.68<=327.67",
+      "decimals": 1
+     },
+     {
+      "label": "Velocità ruota post. DX",
+      "unit": "km/h",
+      "did": "1075",
+      "formula": "(byte(4)*256+byte(5))/100-327.68",
+      "valid": "(byte(4)*256+byte(5))/100-327.68>=-327.68 && (byte(4)*256+byte(5))/100-327.68<=327.67",
+      "decimals": 1
+     },
+     {
+      "label": "Velocità ruota post. SX",
+      "unit": "km/h",
+      "did": "1075",
+      "formula": "(byte(6)*256+byte(7))/100-327.68",
+      "valid": "(byte(6)*256+byte(7))/100-327.68>=-327.68 && (byte(6)*256+byte(7))/100-327.68<=327.67",
+      "decimals": 1
+     },
+     {
+      "label": "Velocità veicolo",
+      "unit": "km/h",
+      "did": "1F0D",
+      "formula": "byte(0)",
+      "valid": "byte(0)<=255"
+     }
+    ]
+   }
+  },
+  {
    "brand": "Mazda",
    "model": "Mazda 3 (BL)",
    "ecu": {
@@ -243848,6 +249739,587 @@
       "formula": "(byte(0)*256+byte(1))/1024",
       "valid": "(byte(0)*256+byte(1))/1024<=1",
       "decimals": 2
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Ford",
+   "model": "Bronco (VI)",
+   "ecu": {
+    "name": "Body Computer",
+    "address": "726",
+    "tx": "726",
+    "rx": "72E",
+    "params": [
+     {
+      "label": "Carica batteria 12 V",
+      "unit": "%",
+      "did": "4028",
+      "formula": "byte(0)",
+      "valid": "byte(0)<=100"
+     },
+     {
+      "label": "Corrente a riposo",
+      "unit": "A",
+      "did": "4025",
+      "formula": "((byte(0)*256+byte(1))/2-1000)*0.001",
+      "valid": "(byte(0)*256+byte(1))/2-1000>=-1000 && (byte(0)*256+byte(1))/2-1000<=31767.5",
+      "decimals": 3,
+      "extra": true
+     },
+     {
+      "label": "Corrente batteria 12 V",
+      "unit": "A",
+      "did": "402B",
+      "formula": "byte(0)-127",
+      "valid": "byte(0)-127>=-127 && byte(0)-127<=128",
+      "extra": true
+     },
+     {
+      "label": "Corrente batteria troppo alta per lo Start&Stop",
+      "unit": "",
+      "did": "41A9",
+      "formula": "(floor(byte(0)/32)-floor(byte(0)/64)*2)",
+      "valid": "(floor(byte(0)/32)-floor(byte(0)/64)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "Corrente seconda batteria",
+      "unit": "A",
+      "did": "423C",
+      "formula": "(s16(byte(0)*256+byte(1)))/32",
+      "valid": "(s16(byte(0)*256+byte(1)))/32>=-1024 && (s16(byte(0)*256+byte(1)))/32<=1023.96",
+      "decimals": 1
+     },
+     {
+      "label": "Pressione gomma ant. DX",
+      "unit": "bar",
+      "did": "2814",
+      "formula": "((byte(0)*256+byte(1))/20)*0.0689476",
+      "valid": "(byte(0)*256+byte(1))/20<=3276",
+      "decimals": 2
+     },
+     {
+      "label": "Pressione gomma ant. SX",
+      "unit": "bar",
+      "did": "2813",
+      "formula": "((byte(0)*256+byte(1))/20)*0.0689476",
+      "valid": "(byte(0)*256+byte(1))/20<=3276",
+      "decimals": 2
+     },
+     {
+      "label": "Pressione gomma post. DX esterna",
+      "unit": "bar",
+      "did": "2815",
+      "formula": "((byte(0)*256+byte(1))/20)*0.0689476",
+      "valid": "(byte(0)*256+byte(1))/20<=3276",
+      "decimals": 2
+     },
+     {
+      "label": "Pressione gomma post. SX esterna",
+      "unit": "bar",
+      "did": "2816",
+      "formula": "((byte(0)*256+byte(1))/20)*0.0689476",
+      "valid": "(byte(0)*256+byte(1))/20<=3276",
+      "decimals": 2
+     },
+     {
+      "label": "Ricarica batteria per lo Start&Stop in corso",
+      "unit": "",
+      "did": "41A9",
+      "formula": "(floor(byte(1)/2)-floor(byte(1)/4)*2)",
+      "valid": "(floor(byte(1)/2)-floor(byte(1)/4)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "Start&Stop: batteria troppo fredda",
+      "unit": "",
+      "did": "41A9",
+      "formula": "(floor(byte(1)/4)-floor(byte(1)/8)*2)",
+      "valid": "(floor(byte(1)/4)-floor(byte(1)/8)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "Start&Stop: tensione batteria bassa",
+      "unit": "",
+      "did": "41A9",
+      "formula": "(floor(byte(0)/16)-floor(byte(0)/32)*2)",
+      "valid": "(floor(byte(0)/16)-floor(byte(0)/32)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     },
+     {
+      "label": "Tensione batteria 12 V",
+      "unit": "V",
+      "did": "41E8",
+      "formula": "(byte(0))/20+6",
+      "valid": "(byte(0))/20+6>=6 && (byte(0))/20+6<=18.75",
+      "decimals": 2
+     },
+     {
+      "label": "Tensione batteria troppo bassa per l'avviamento a freddo",
+      "unit": "",
+      "did": "41A9",
+      "formula": "(floor(byte(0)/2)-floor(byte(0)/4)*2)",
+      "valid": "(floor(byte(0)/2)-floor(byte(0)/4)*2)<=1",
+      "values": {
+       "0": "No",
+       "1": "Sì"
+      },
+      "extra": true
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Ford",
+   "model": "Bronco (VI)",
+   "ecu": {
+    "name": "Servosterzo",
+    "address": "730",
+    "tx": "730",
+    "rx": "738",
+    "params": [
+     {
+      "label": "Forza sul volante",
+      "unit": "Nm",
+      "did": "330C",
+      "formula": "(byte(0))/10-12.7",
+      "valid": "(byte(0))/10-12.7>=-12.7 && (byte(0))/10-12.7<=12.8",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Km registrati dal servosterzo",
+      "unit": "km",
+      "did": "DD01",
+      "formula": "byte(0)*65536+byte(1)*256+byte(2)",
+      "valid": "byte(0)*65536+byte(1)*256+byte(2)<=16777215"
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Ford",
+   "model": "Bronco (VI)",
+   "ecu": {
+    "name": "Motore: dati del costruttore",
+    "address": "7E0",
+    "tx": "7E0",
+    "rx": "7E8",
+    "params": [
+     {
+      "label": "Angolo farfalla",
+      "unit": "°",
+      "did": "093C",
+      "formula": "(byte(0)*256+byte(1))/512",
+      "valid": "(byte(0)*256+byte(1))/512<=127.99",
+      "decimals": 1
+     },
+     {
+      "label": "Angolo farfalla richiesto",
+      "unit": "°",
+      "did": "091A",
+      "formula": "(byte(0)*256+byte(1))/512",
+      "valid": "(byte(0)*256+byte(1))/512<=127.99",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Anticipo accensione cil. 1",
+      "unit": "°",
+      "did": "116B",
+      "formula": "(s16(byte(0)*256+byte(1)))/4",
+      "valid": "(s16(byte(0)*256+byte(1)))/4>=-80 && (s16(byte(0)*256+byte(1)))/4<=80",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Apertura persiana del radiatore",
+      "unit": "%",
+      "did": "0580",
+      "formula": "(byte(0)*100)/255",
+      "valid": "(byte(0)*100)/255<=100",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Autonomia stimata",
+      "unit": "km",
+      "did": "4194",
+      "formula": "(byte(0)*256+byte(1))/10",
+      "valid": "(byte(0)*256+byte(1))/10<=6553.5",
+      "decimals": 1
+     },
+     {
+      "label": "Battiti in testa cil. 1",
+      "unit": "",
+      "did": "05AC",
+      "formula": "byte(0)",
+      "valid": "byte(0)<=255",
+      "extra": true
+     },
+     {
+      "label": "Battiti in testa cil. 2",
+      "unit": "",
+      "did": "05AD",
+      "formula": "byte(0)",
+      "valid": "byte(0)<=255",
+      "extra": true
+     },
+     {
+      "label": "Battiti in testa cil. 3",
+      "unit": "",
+      "did": "05AE",
+      "formula": "byte(0)",
+      "valid": "byte(0)<=255",
+      "extra": true
+     },
+     {
+      "label": "Battiti in testa cil. 4",
+      "unit": "",
+      "did": "05AF",
+      "formula": "byte(0)",
+      "valid": "byte(0)<=255",
+      "extra": true
+     },
+     {
+      "label": "Battiti in testa cil. 5",
+      "unit": "",
+      "did": "05B0",
+      "formula": "byte(0)",
+      "valid": "byte(0)<=255",
+      "extra": true
+     },
+     {
+      "label": "Battiti in testa cil. 6",
+      "unit": "",
+      "did": "05B1",
+      "formula": "byte(0)",
+      "valid": "byte(0)<=255",
+      "extra": true
+     },
+     {
+      "label": "Comando pompa carburante",
+      "unit": "%",
+      "did": "0307",
+      "formula": "(byte(0)*256+byte(1))*0.0030517578",
+      "valid": "(byte(0)*256+byte(1))*0.0030517578<=100",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Contachilometri",
+      "unit": "km",
+      "did": "DD01",
+      "formula": "byte(0)*65536+byte(1)*256+byte(2)",
+      "valid": "byte(0)*65536+byte(1)*256+byte(2)<=16777215",
+      "slow": true
+     },
+     {
+      "label": "Coppia massima del motore",
+      "unit": "Nm",
+      "did": "F463",
+      "formula": "byte(0)*256+byte(1)",
+      "valid": "byte(0)*256+byte(1)<=65535",
+      "slow": true,
+      "extra": true
+     },
+     {
+      "label": "Coppia motore in percentuale",
+      "unit": "%",
+      "did": "F462",
+      "formula": "byte(0)-125",
+      "valid": "byte(0)-125<=100"
+     },
+     {
+      "label": "Corrente alternatore",
+      "unit": "A",
+      "did": "04F7",
+      "formula": "((s16(byte(0)*256+byte(1)))*781)/50000",
+      "valid": "((s16(byte(0)*256+byte(1)))*781)/50000>=-511.8361 && ((s16(byte(0)*256+byte(1)))*781)/50000<=511.8205",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Livello carburante",
+      "unit": "%",
+      "did": "F42F",
+      "formula": "(byte(0)*100)/255",
+      "valid": "(byte(0)*100)/255<=100",
+      "decimals": 1
+     },
+     {
+      "label": "Mancate accensioni nell'ultimo ciclo",
+      "unit": "",
+      "did": "0345",
+      "formula": "byte(0)*16777216+byte(1)*65536+byte(2)*256+byte(3)",
+      "valid": "byte(0)*16777216+byte(1)*65536+byte(2)*256+byte(3)<=4294967295",
+      "extra": true
+     },
+     {
+      "label": "Marcia inserita",
+      "unit": "",
+      "did": "1E12",
+      "formula": "byte(0)",
+      "values": {
+       "1": "1",
+       "2": "2",
+       "3": "3",
+       "4": "4",
+       "5": "5",
+       "6": "6",
+       "7": "7",
+       "8": "8",
+       "9": "9",
+       "10": "10"
+      }
+     },
+     {
+      "label": "Pressione benzina bassa pressione",
+      "unit": "bar",
+      "did": "0548",
+      "formula": "(((s16(byte(0)*256+byte(1)))*10000)/137892)*0.0689476",
+      "valid": "((s16(byte(0)*256+byte(1)))*10000)/137892<=200",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Pressione benzina bassa pressione richiesta",
+      "unit": "bar",
+      "did": "041F",
+      "formula": "((byte(0)*435)/1000)*0.0689476",
+      "valid": "(byte(0)*435)/1000<=110",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Pressione gas del clima",
+      "unit": "bar",
+      "did": "0604",
+      "formula": "(s16(byte(0)*256+byte(1)))*0.01",
+      "valid": "s16(byte(0)*256+byte(1))>=-32768 && s16(byte(0)*256+byte(1))<=32767",
+      "decimals": 2
+     },
+     {
+      "label": "Pressione olio motore",
+      "unit": "kPa",
+      "did": "0415",
+      "formula": "s16(byte(0)*256+byte(1))",
+      "valid": "s16(byte(0)*256+byte(1))>=-32768 && s16(byte(0)*256+byte(1))<=32767"
+     },
+     {
+      "label": "Pressione prima della farfalla",
+      "unit": "bar",
+      "did": "033E",
+      "formula": "((byte(0)*256+byte(1))*0.0011064263)*0.0689476",
+      "valid": "(byte(0)*256+byte(1))*0.0011064263<=60",
+      "decimals": 2
+     },
+     {
+      "label": "Pressione prima della farfalla richiesta",
+      "unit": "bar",
+      "did": "0466",
+      "formula": "(((byte(0)*256+byte(1))*37)/33441)*0.0689476",
+      "valid": "((byte(0)*256+byte(1))*37)/33441<=72.5",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Rapporto di trasmissione richiesto",
+      "unit": "",
+      "did": "1E19",
+      "formula": "((byte(0)*256+byte(1))*16)/65535",
+      "valid": "((byte(0)*256+byte(1))*16)/65535<=16",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Ritardo anticipo per battito cil. 1",
+      "unit": "°",
+      "did": "03EC",
+      "formula": "(s16(byte(0)*256+byte(1)))/512",
+      "valid": "(s16(byte(0)*256+byte(1)))/512>=-64 && (s16(byte(0)*256+byte(1)))/512<=63.9",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Slittamento convertitore di coppia",
+      "unit": "giri/min",
+      "did": "1E14",
+      "formula": "(s16(byte(0)*256+byte(1)))/4",
+      "valid": "(s16(byte(0)*256+byte(1)))/4>=-8192 && (s16(byte(0)*256+byte(1)))/4<=8191",
+      "decimals": 1
+     },
+     {
+      "label": "Temperatura aria dopo intercooler",
+      "unit": "°C",
+      "did": "0461",
+      "formula": "(s16(byte(0)*256+byte(1)))/64-40",
+      "valid": "(s16(byte(0)*256+byte(1)))/64-40>=-40 && (s16(byte(0)*256+byte(1)))/64-40<=189",
+      "decimals": 1
+     },
+     {
+      "label": "Temperatura aria nel collettore",
+      "unit": "°C",
+      "did": "03CA",
+      "formula": "byte(0)",
+      "valid": "byte(0)<=148.889"
+     },
+     {
+      "label": "Temperatura carburante",
+      "unit": "°C",
+      "did": "0429",
+      "formula": "(s16(byte(0)*256+byte(1)))/64",
+      "valid": "(s16(byte(0)*256+byte(1)))/64>=-512 && (s16(byte(0)*256+byte(1)))/64<=511",
+      "decimals": 1
+     },
+     {
+      "label": "Temperatura olio cambio",
+      "unit": "°C",
+      "did": "1E1C",
+      "formula": "(s16(byte(0)*256+byte(1)))/16",
+      "valid": "(s16(byte(0)*256+byte(1)))/16>=-500 && (s16(byte(0)*256+byte(1)))/16<=500",
+      "decimals": 1
+     },
+     {
+      "label": "Temperatura testata",
+      "unit": "°C",
+      "did": "05FC",
+      "formula": "(s16(byte(0)*256+byte(1)))/64",
+      "valid": "(s16(byte(0)*256+byte(1)))/64>=-512 && (s16(byte(0)*256+byte(1)))/64<=511.9843",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Tensione batteria 12 V",
+      "unit": "V",
+      "did": "F442",
+      "formula": "(byte(0)*256+byte(1))/1000",
+      "valid": "(byte(0)*256+byte(1))/1000<=65.53",
+      "decimals": 2
+     },
+     {
+      "label": "Tensione richiesta all'alternatore",
+      "unit": "V",
+      "did": "0304",
+      "formula": "(byte(0)*256+byte(1))*0.000488",
+      "valid": "(byte(0)*256+byte(1))*0.000488<=16",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione sensore pressione atmosferica",
+      "unit": "V",
+      "did": "035A",
+      "formula": "(byte(0)*256+byte(1))*0.0048875855",
+      "valid": "(byte(0)*256+byte(1))*0.0048875855<=5",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione sensore pressione benzina bassa",
+      "unit": "V",
+      "did": "054D",
+      "formula": "(s16(byte(0)*256+byte(1)))/1024",
+      "valid": "(s16(byte(0)*256+byte(1)))/1024<=5",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione sensore pressione clima",
+      "unit": "V",
+      "did": "9800",
+      "formula": "(s16(byte(0)*256+byte(1)))/1024",
+      "valid": "(s16(byte(0)*256+byte(1)))/1024<=5",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione sensore pressione collettore",
+      "unit": "V",
+      "did": "0301",
+      "formula": "(byte(0)*256+byte(1))/1024",
+      "valid": "(byte(0)*256+byte(1))/1024<=5",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione sensore pressione prima della farfalla",
+      "unit": "V",
+      "did": "033C",
+      "formula": "(byte(0)*256+byte(1))*0.0048828125",
+      "valid": "(byte(0)*256+byte(1))*0.0048828125<=5",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione sensore pressione rail",
+      "unit": "V",
+      "did": "0324",
+      "formula": "(byte(0)*256+byte(1))*0.0048875855",
+      "valid": "(byte(0)*256+byte(1))*0.0048875855<=5",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione sensore pressione vapori carburante",
+      "unit": "V",
+      "did": "038E",
+      "formula": "(byte(0)*256+byte(1))/1000",
+      "valid": "(byte(0)*256+byte(1))/1000<=65.535",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione sensore temperatura aria",
+      "unit": "V",
+      "did": "1279",
+      "formula": "((byte(0)*256+byte(1))*5)/1023",
+      "valid": "((byte(0)*256+byte(1))*5)/1023<=5",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione sensore temperatura esterna",
+      "unit": "V",
+      "did": "03BA",
+      "formula": "(byte(0)*256+byte(1))*0.0048875855",
+      "valid": "(byte(0)*256+byte(1))*0.0048875855<=5",
+      "decimals": 2,
+      "extra": true
+     },
+     {
+      "label": "Tensione sonda lambda a valle",
+      "unit": "V",
+      "did": "035F",
+      "formula": "(byte(0)*256+byte(1))/1024",
+      "valid": "(byte(0)*256+byte(1))/1024<=1",
+      "decimals": 2
+     },
+     {
+      "label": "Vita olio residua",
+      "unit": "%",
+      "did": "054B",
+      "formula": "byte(0)",
+      "valid": "byte(0)<=100",
+      "slow": true
      }
     ]
    }
