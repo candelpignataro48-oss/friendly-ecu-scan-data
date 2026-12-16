@@ -23710,6 +23710,13 @@
       "extra": true
      },
      {
+      "label": "Marcia inserita",
+      "unit": "",
+      "did": "5881",
+      "formula": "byte(0)",
+      "valid": "byte(0)<=255 && byte(0)>=1 && byte(0)<=10"
+     },
+     {
       "label": "Temperatura batteria 12 V",
       "unit": "°C",
       "did": "402B",
@@ -23727,11 +23734,35 @@
       "decimals": 1
      },
      {
+      "label": "Temperatura carburante",
+      "unit": "°C",
+      "did": "4AD5",
+      "formula": "(byte(0)*3)/4-48",
+      "valid": "(byte(0)*3)/4-48>=-48 && (byte(0)*3)/4-48<=143",
+      "decimals": 1
+     },
+     {
+      "label": "Temperatura esterna",
+      "unit": "°C",
+      "did": "5817",
+      "formula": "(byte(0)*3)/4-48",
+      "valid": "(byte(0)*3)/4-48>=-48 && (byte(0)*3)/4-48<=143",
+      "decimals": 1
+     },
+     {
       "label": "Temperatura liquido all'uscita del radiatore",
       "unit": "°C",
       "did": "5890",
       "formula": "(byte(0)*3)/4-48",
       "valid": "(byte(0)*3)/4-48>=-40 && (byte(0)*3)/4-48<=143.25",
+      "decimals": 1
+     },
+     {
+      "label": "Temperatura olio nella coppa",
+      "unit": "°C",
+      "did": "4425",
+      "formula": "(s16(byte(0)*256+byte(1)))/10",
+      "valid": "(s16(byte(0)*256+byte(1)))/10>=-3276 && (s16(byte(0)*256+byte(1)))/10<=3276",
       "decimals": 1
      },
      {
@@ -25030,6 +25061,22 @@
       "decimals": 1
      },
      {
+      "label": "Temperatura carburante",
+      "unit": "°C",
+      "did": "4AD5",
+      "formula": "(byte(0)*3)/4-48",
+      "valid": "(byte(0)*3)/4-48>=-48 && (byte(0)*3)/4-48<=143",
+      "decimals": 1
+     },
+     {
+      "label": "Temperatura esterna",
+      "unit": "°C",
+      "did": "5512",
+      "formula": "(byte(0))/2-40",
+      "valid": "(byte(0))/2-40>=-40 && (byte(0))/2-40<=87.5",
+      "decimals": 1
+     },
+     {
       "label": "Temperatura liquido all'uscita del radiatore",
       "unit": "°C",
       "did": "5890",
@@ -25043,6 +25090,14 @@
       "did": "4650",
       "formula": "byte(0)*0.75-48",
       "valid": "byte(0)*0.75-48>-47.25 && byte(0)*0.75-48>=-48 && byte(0)*0.75-48<=143.25",
+      "decimals": 1
+     },
+     {
+      "label": "Temperatura olio nella coppa",
+      "unit": "°C",
+      "did": "4425",
+      "formula": "(s16(byte(0)*256+byte(1)))/10",
+      "valid": "(s16(byte(0)*256+byte(1)))/10>=-3276 && (s16(byte(0)*256+byte(1)))/10<=3276",
       "decimals": 1
      }
     ]
@@ -25845,6 +25900,22 @@
       "decimals": 1
      },
      {
+      "label": "Temperatura carburante",
+      "unit": "°C",
+      "did": "4AD5",
+      "formula": "(byte(0)*3)/4-48",
+      "valid": "(byte(0)*3)/4-48>=-48 && (byte(0)*3)/4-48<=143",
+      "decimals": 1
+     },
+     {
+      "label": "Temperatura esterna",
+      "unit": "°C",
+      "did": "5512",
+      "formula": "(byte(0))/2-40",
+      "valid": "(byte(0))/2-40>=-40 && (byte(0))/2-40<=87.5",
+      "decimals": 1
+     },
+     {
       "label": "Temperatura liquido all'uscita del radiatore",
       "unit": "°C",
       "did": "5890",
@@ -25858,6 +25929,14 @@
       "did": "4650",
       "formula": "byte(0)*0.75-48",
       "valid": "byte(0)*0.75-48>-47.25 && byte(0)*0.75-48>=-48 && byte(0)*0.75-48<=143.25",
+      "decimals": 1
+     },
+     {
+      "label": "Temperatura olio nella coppa",
+      "unit": "°C",
+      "did": "4425",
+      "formula": "(s16(byte(0)*256+byte(1)))/10",
+      "valid": "(s16(byte(0)*256+byte(1)))/10>=-3276 && (s16(byte(0)*256+byte(1)))/10<=3276",
       "decimals": 1
      }
     ]
@@ -27773,6 +27852,14 @@
       "extra": true
      },
      {
+      "label": "Fasatura albero a camme scarico",
+      "unit": "°",
+      "did": "4507",
+      "formula": "(byte(0)*256+byte(1))/10",
+      "valid": "(byte(0)*256+byte(1))/10<=6553",
+      "decimals": 1
+     },
+     {
       "label": "Temperatura batteria 12 V",
       "unit": "°C",
       "did": "402B",
@@ -27780,6 +27867,22 @@
       "valid": "(s16(byte(0)*256+byte(1)))/10>=-3276.8 && (s16(byte(0)*256+byte(1)))/10<=3276.7",
       "decimals": 1,
       "extra": true
+     },
+     {
+      "label": "Temperatura carburante",
+      "unit": "°C",
+      "did": "4AD5",
+      "formula": "(byte(0)*3)/4-48",
+      "valid": "(byte(0)*3)/4-48>=-48 && (byte(0)*3)/4-48<=143",
+      "decimals": 1
+     },
+     {
+      "label": "Temperatura esterna",
+      "unit": "°C",
+      "did": "5817",
+      "formula": "(byte(0)*3)/4-48",
+      "valid": "(byte(0)*3)/4-48>=-48 && (byte(0)*3)/4-48<=143",
+      "decimals": 1
      }
     ]
    }
@@ -30028,6 +30131,23 @@
     "address": "X12",
     "params": [
      {
+      "label": "Corrente alternatore",
+      "unit": "A",
+      "did": "4604",
+      "formula": "(s16(byte(0)*256+byte(1)))/8",
+      "valid": "(s16(byte(0)*256+byte(1)))/8>=-4096 && (s16(byte(0)*256+byte(1)))/8<=4095",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Fasatura albero a camme scarico",
+      "unit": "°",
+      "did": "4507",
+      "formula": "(byte(0)*256+byte(1))/10",
+      "valid": "(byte(0)*256+byte(1))/10<=6553",
+      "decimals": 1
+     },
+     {
       "label": "Pressione olio motore",
       "unit": "bar",
       "did": "586F",
@@ -30051,12 +30171,53 @@
       "extra": true
      },
      {
+      "label": "Pressione turbo",
+      "unit": "kPa",
+      "did": "4205",
+      "formula": "(byte(0)*256+byte(1))/128",
+      "valid": "(byte(0)*256+byte(1))/128<=511",
+      "decimals": 1
+     },
+     {
+      "label": "Temperatura batteria 12 V",
+      "unit": "°C",
+      "did": "589F",
+      "formula": "(byte(0)*3)/4-48",
+      "valid": "(byte(0)*3)/4-48>=-48 && (byte(0)*3)/4-48<=143",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Temperatura esterna",
+      "unit": "°C",
+      "did": "5817",
+      "formula": "(byte(0)*3)/4-48",
+      "valid": "(byte(0)*3)/4-48>=-48 && (byte(0)*3)/4-48<=143",
+      "decimals": 1
+     },
+     {
       "label": "Temperatura olio cambio",
       "unit": "°C",
       "did": "4650",
       "formula": "byte(0)*0.75-48",
       "valid": "byte(0)*0.75-48>-47.25 && byte(0)*0.75-48>=-48 && byte(0)*0.75-48<=143.25",
       "decimals": 1
+     },
+     {
+      "label": "Temperatura olio nella coppa",
+      "unit": "°C",
+      "did": "4425",
+      "formula": "(s16(byte(0)*256+byte(1)))/10",
+      "valid": "(s16(byte(0)*256+byte(1)))/10>=-3276 && (s16(byte(0)*256+byte(1)))/10<=3276",
+      "decimals": 1
+     },
+     {
+      "label": "Tensione batteria 12 V",
+      "unit": "V",
+      "did": "5815",
+      "formula": "(byte(0)*471)/5000",
+      "valid": "(byte(0)*471)/5000<=24.02",
+      "decimals": 2
      }
     ]
    }
@@ -87859,6 +88020,23 @@
      "extra": true
     },
     {
+     "label": "Ore di funzionamento motore",
+     "unit": "h",
+     "did": "E00E",
+     "formula": "(byte(11)*256+byte(10))/10",
+     "valid": "(byte(11)*256+byte(10))/10<=6553.5",
+     "slow": true,
+     "decimals": 1
+    },
+    {
+     "label": "Pressione benzina bassa pressione",
+     "unit": "bar",
+     "did": "E006",
+     "formula": "((byte(45)*256+byte(44))/10)*0.01",
+     "valid": "(byte(45)*256+byte(44))/10<=6553",
+     "decimals": 2
+    },
+    {
      "label": "Tensione batteria all'accensione",
      "unit": "V",
      "did": "E001",
@@ -87972,6 +88150,14 @@
     "name": "Gestione ibrida / elettrica (HCU/VCU)",
     "address": "7E2",
     "params": [
+     {
+      "label": "Pressione idraulica frizione",
+      "unit": "bar",
+      "did": "E003",
+      "formula": "((byte(37)*256+byte(36))*64)/65535",
+      "valid": "((byte(37)*256+byte(36))*64)/65535<=64",
+      "decimals": 2
+     },
      {
       "label": "Tensione batteria 12 V",
       "unit": "V",
@@ -111512,6 +111698,22 @@
       "valid": "(s16(byte(0)*256+byte(1)))/10>=-3276.8 && (s16(byte(0)*256+byte(1)))/10<=3276.7",
       "decimals": 1,
       "extra": true
+     },
+     {
+      "label": "Temperatura carburante",
+      "unit": "°C",
+      "did": "4AD5",
+      "formula": "(byte(0)*3)/4-48",
+      "valid": "(byte(0)*3)/4-48>=-48 && (byte(0)*3)/4-48<=143",
+      "decimals": 1
+     },
+     {
+      "label": "Temperatura esterna",
+      "unit": "°C",
+      "did": "5817",
+      "formula": "(byte(0)*3)/4-48",
+      "valid": "(byte(0)*3)/4-48>=-48 && (byte(0)*3)/4-48<=143",
+      "decimals": 1
      }
     ]
    }
@@ -132135,6 +132337,21 @@
     "address": "744",
     "params": [
      {
+      "label": "Comando ventola abitacolo",
+      "unit": "%",
+      "lid": "21",
+      "formula": "byte(10)",
+      "valid": "byte(10)<=255",
+      "extra": true
+     },
+     {
+      "label": "Comando ventola batteria",
+      "unit": "%",
+      "lid": "21",
+      "formula": "byte(18)",
+      "valid": "byte(18)<=255"
+     },
+     {
       "label": "Pressione gas del clima",
       "unit": "bar",
       "did": "4369",
@@ -132208,6 +132425,22 @@
       "formula": "byte(0)*256+byte(1)",
       "valid": "byte(0)*256+byte(1)<=65535",
       "extra": true
+     },
+     {
+      "label": "Giri compressore clima richiesti",
+      "unit": "giri/min",
+      "lid": "67",
+      "formula": "byte(1)*256+byte(2)",
+      "valid": "byte(1)*256+byte(2)<=65535",
+      "extra": true
+     },
+     {
+      "label": "Potenza assorbita dal clima",
+      "unit": "kW",
+      "lid": "43",
+      "formula": "(byte(9))*0.001",
+      "valid": "byte(9)<=255",
+      "decimals": 3
      }
     ],
     "tx": "744",
@@ -141829,6 +142062,14 @@
       "valid": "(byte(0))/2.55<=100",
       "decimals": 1,
       "extra": true
+     },
+     {
+      "label": "Posizione pedale frizione",
+      "unit": "%",
+      "did": "122F",
+      "formula": "(byte(0))/2.55",
+      "valid": "(byte(0))/2.55<=100",
+      "decimals": 1
      }
     ],
     "tx": "7E0",
@@ -193173,8 +193414,35 @@
       "did": "2660",
       "formula": "byte(43)*65536+byte(44)*256+byte(45)",
       "valid": "byte(43)*65536+byte(44)*256+byte(45)<=16777215",
-      "slow": true,
-      "extra": true
+      "slow": true
+     },
+     {
+      "label": "Mancate accensioni cil. 1",
+      "unit": "",
+      "did": "266C",
+      "formula": "byte(6)",
+      "valid": "byte(6)<=255"
+     },
+     {
+      "label": "Mancate accensioni cil. 2",
+      "unit": "",
+      "did": "266C",
+      "formula": "byte(7)",
+      "valid": "byte(7)<=255"
+     },
+     {
+      "label": "Mancate accensioni cil. 3",
+      "unit": "",
+      "did": "266C",
+      "formula": "byte(8)",
+      "valid": "byte(8)<=255"
+     },
+     {
+      "label": "Mancate accensioni cil. 4",
+      "unit": "",
+      "did": "266C",
+      "formula": "byte(9)",
+      "valid": "byte(9)<=255"
      }
     ]
    }
@@ -195489,6 +195757,15 @@
       "did": "E009",
       "formula": "byte(14)*20",
       "valid": "byte(14)*20<=5100",
+      "extra": true
+     },
+     {
+      "label": "Temperatura motorino-generatore ibrido",
+      "unit": "°C",
+      "did": "E003",
+      "formula": "(s16(byte(13)*256+byte(12)))/100",
+      "valid": "(s16(byte(13)*256+byte(12)))/100>=-327 && (s16(byte(13)*256+byte(12)))/100<=327",
+      "decimals": 1,
       "extra": true
      },
      {
@@ -208002,6 +208279,68 @@
    "model": "Alhambra",
    "engineParams": [
     {
+     "label": "Accelerazione laterale",
+     "unit": "m/s²",
+     "did": "1644",
+     "formula": "(s16(byte(0)*256+byte(1)))/100",
+     "valid": "(s16(byte(0)*256+byte(1)))/100>=-327.68 && (s16(byte(0)*256+byte(1)))/100<=327.67",
+     "decimals": 1,
+     "extra": true
+    },
+    {
+     "label": "Accelerazione longitudinale",
+     "unit": "m/s²",
+     "did": "1187",
+     "formula": "(s16(byte(0)*256+byte(1)))/1000",
+     "valid": "(s16(byte(0)*256+byte(1)))/1000>=-32.768 && (s16(byte(0)*256+byte(1)))/1000<=32.767",
+     "decimals": 1,
+     "extra": true
+    },
+    {
+     "label": "Comando attuatore turbo",
+     "unit": "%",
+     "did": "16EE",
+     "formula": "(s16(byte(0)*256+byte(1)))*0.0122068184",
+     "valid": "(s16(byte(0)*256+byte(1)))*0.0122068184>=-399.993 && (s16(byte(0)*256+byte(1)))*0.0122068184<=100",
+     "decimals": 1,
+     "extra": true
+    },
+    {
+     "label": "Comando valvola EGR",
+     "unit": "%",
+     "did": "10C2",
+     "formula": "(s16(byte(0)*256+byte(1)))/100",
+     "valid": "(s16(byte(0)*256+byte(1)))/100<=100",
+     "decimals": 1,
+     "extra": true
+    },
+    {
+     "label": "Comando ventola radiatore 1",
+     "unit": "%",
+     "did": "1116",
+     "formula": "(s16(byte(0)*256+byte(1)))/100",
+     "valid": "(s16(byte(0)*256+byte(1)))/100<=100",
+     "decimals": 1,
+     "extra": true
+    },
+    {
+     "label": "Coppia assorbita dal compressore clima",
+     "unit": "Nm",
+     "did": "101A",
+     "formula": "(s16(byte(0)*256+byte(1)))/10",
+     "valid": "(s16(byte(0)*256+byte(1)))/10>=-3276.8 && (s16(byte(0)*256+byte(1)))/10<=3276.7",
+     "decimals": 1,
+     "extra": true
+    },
+    {
+     "label": "Durata preriscaldamento candelette",
+     "unit": "ms",
+     "did": "111F",
+     "formula": "(s16(byte(0)*256+byte(1)))*100",
+     "valid": "(s16(byte(0)*256+byte(1)))*100>=-3276800 && (s16(byte(0)*256+byte(1)))*100<=3276700",
+     "extra": true
+    },
+    {
      "label": "Filtro antiparticolato: km dall'ultima rigenerazione",
      "unit": "km",
      "did": "1156",
@@ -208021,11 +208360,227 @@
      "extra": true
     },
     {
+     "label": "Filtro antiparticolato: temperatura ingresso",
+     "unit": "°C",
+     "did": "11B2",
+     "formula": "(byte(0)*256+byte(1))/10-273.1",
+     "valid": "(byte(0)*256+byte(1))/10-273.1>=-273.1 && (byte(0)*256+byte(1))/10-273.1<=6280.4",
+     "decimals": 1
+    },
+    {
+     "label": "Filtro antiparticolato: temperatura uscita",
+     "unit": "°C",
+     "did": "10F9",
+     "formula": "(byte(0)*256+byte(1))/10-273.1",
+     "valid": "(byte(0)*256+byte(1))/10-273.1>=-273.1 && (byte(0)*256+byte(1))/10-273.1<=6280.4",
+     "decimals": 1,
+     "extra": true
+    },
+    {
+     "label": "Livello olio motore",
+     "unit": "cm",
+     "did": "11BC",
+     "formula": "((s16(byte(0)*256+byte(1)))/250)*0.1",
+     "valid": "(s16(byte(0)*256+byte(1)))/250>=-131.072 && (s16(byte(0)*256+byte(1)))/250<=131.068",
+     "decimals": 1,
+     "slow": true
+    },
+    {
+     "label": "Mancate accensioni cil. 1",
+     "unit": "",
+     "did": "114F",
+     "formula": "byte(0)*256+byte(1)",
+     "valid": "byte(0)*256+byte(1)<=65535"
+    },
+    {
      "label": "Mancate accensioni cil. 4",
      "unit": "",
      "did": "1151",
      "formula": "byte(0)*256+byte(1)",
      "valid": "byte(0)*256+byte(1)<=65535",
+     "extra": true
+    },
+    {
+     "label": "Mancate accensioni ogni 1000 giri cil. 3",
+     "unit": "",
+     "did": "1148",
+     "formula": "byte(0)*256+byte(1)",
+     "valid": "byte(0)*256+byte(1)<=65535"
+    },
+    {
+     "label": "Mancate accensioni ogni 1000 giri cil. 4",
+     "unit": "",
+     "did": "1149",
+     "formula": "byte(0)*256+byte(1)",
+     "valid": "byte(0)*256+byte(1)<=65535"
+    },
+    {
+     "label": "Marcia inserita",
+     "unit": "",
+     "did": "100D",
+     "formula": "s8(byte(0))",
+     "valid": "s8(byte(0))>=-128 && s8(byte(0))<=127 && s8(byte(0))>=1 && s8(byte(0))<=10"
+    },
+    {
+     "label": "Posizione attuatore turbo",
+     "unit": "%",
+     "did": "11CC",
+     "formula": "(s16(byte(0)*256+byte(1)))/100",
+     "valid": "(s16(byte(0)*256+byte(1)))/100<=100",
+     "decimals": 1
+    },
+    {
+     "label": "Preaccensioni cil. 1",
+     "unit": "",
+     "did": "1722",
+     "formula": "byte(0)*256+byte(1)",
+     "valid": "byte(0)*256+byte(1)<=65535",
+     "extra": true
+    },
+    {
+     "label": "Preaccensioni cil. 2",
+     "unit": "",
+     "did": "1725",
+     "formula": "byte(0)*256+byte(1)",
+     "valid": "byte(0)*256+byte(1)<=65535",
+     "extra": true
+    },
+    {
+     "label": "Preaccensioni cil. 3",
+     "unit": "",
+     "did": "1723",
+     "formula": "byte(0)*256+byte(1)",
+     "valid": "byte(0)*256+byte(1)<=65535",
+     "extra": true
+    },
+    {
+     "label": "Preaccensioni cil. 4",
+     "unit": "",
+     "did": "1724",
+     "formula": "byte(0)*256+byte(1)",
+     "valid": "byte(0)*256+byte(1)<=65535",
+     "extra": true
+    },
+    {
+     "label": "Pressione benzina bassa pressione",
+     "unit": "bar",
+     "did": "11C8",
+     "formula": "((byte(0)*256+byte(1))/10)*0.01",
+     "valid": "(byte(0)*256+byte(1))/10<=6553.5",
+     "decimals": 2,
+     "extra": true
+    },
+    {
+     "label": "Pressione turbo",
+     "unit": "bar",
+     "did": "1057",
+     "formula": "(byte(0)*256+byte(1))/1000",
+     "valid": "(byte(0)*256+byte(1))/1000<=65.535",
+     "decimals": 2
+    },
+    {
+     "label": "Regime minimo richiesto",
+     "unit": "giri/min",
+     "did": "1161",
+     "formula": "(s16(byte(0)*256+byte(1)))/2",
+     "valid": "(s16(byte(0)*256+byte(1)))/2>=-16384 && (s16(byte(0)*256+byte(1)))/2<=16383.5",
+     "decimals": 1,
+     "extra": true
+    },
+    {
+     "label": "Ritardo anticipo per battito cil. 2",
+     "unit": "°",
+     "did": "10E6",
+     "formula": "(s8(byte(0))*3)/4",
+     "valid": "(s8(byte(0))*3)/4>=-96 && (s8(byte(0))*3)/4<=95.25",
+     "decimals": 1,
+     "extra": true
+    },
+    {
+     "label": "Ritardo anticipo per battito cil. 4",
+     "unit": "°",
+     "did": "10E5",
+     "formula": "((s16(byte(0)*256+byte(1)))*75)/100",
+     "valid": "((s16(byte(0)*256+byte(1)))*75)/100>=-24576 && ((s16(byte(0)*256+byte(1)))*75)/100<=24575.25",
+     "decimals": 1,
+     "extra": true
+    },
+    {
+     "label": "Scostamento fasatura aspirazione",
+     "unit": "°",
+     "did": "10EC",
+     "formula": "(s16(byte(0)*256+byte(1)))/64",
+     "valid": "(s16(byte(0)*256+byte(1)))/64>=-512 && (s16(byte(0)*256+byte(1)))/64<=511.9843",
+     "decimals": 1
+    },
+    {
+     "label": "Temperatura aria all'uscita del turbo",
+     "unit": "°C",
+     "did": "1798",
+     "formula": "((s16(byte(0)*256+byte(1)))*1000)/10000-273.1",
+     "valid": "((s16(byte(0)*256+byte(1)))*1000)/10000-273.1>-273.1 && ((s16(byte(0)*256+byte(1)))*1000)/10000-273.1>=-273.1 && ((s16(byte(0)*256+byte(1)))*1000)/10000-273.1<=3003.6",
+     "decimals": 1,
+     "extra": true
+    },
+    {
+     "label": "Temperatura esterna",
+     "unit": "°C",
+     "did": "F446",
+     "formula": "byte(0)-40",
+     "valid": "byte(0)-40>=-40 && byte(0)-40<=215"
+    },
+    {
+     "label": "Temperatura gas di scarico (sensore 1)",
+     "unit": "°C",
+     "did": "10FB",
+     "formula": "(s16(byte(0)*256+byte(1)))/10-273.1",
+     "valid": "(s16(byte(0)*256+byte(1)))/10-273.1>=-3549.9 && (s16(byte(0)*256+byte(1)))/10-273.1<=3003.6",
+     "decimals": 1,
+     "extra": true
+    },
+    {
+     "label": "Temperatura gas di scarico (sensore 2)",
+     "unit": "°C",
+     "did": "14F7",
+     "formula": "(s16(byte(0)*256+byte(1)))/10-273.1",
+     "valid": "(s16(byte(0)*256+byte(1)))/10-273.1>=-3549.9 && (s16(byte(0)*256+byte(1)))/10-273.1<=3003.6",
+     "decimals": 1,
+     "extra": true
+    },
+    {
+     "label": "Temperatura liquido all'uscita del radiatore richiesta",
+     "unit": "°C",
+     "did": "1111",
+     "formula": "(byte(0)*256+byte(1))/10-273.1",
+     "valid": "(byte(0)*256+byte(1))/10-273.1>=-273.1 && (byte(0)*256+byte(1))/10-273.1<=6280.4",
+     "decimals": 1,
+     "extra": true
+    },
+    {
+     "label": "Tempo di iniezione",
+     "unit": "ms",
+     "did": "14CF",
+     "formula": "((s16(byte(0)*256+byte(1)))*0.4)/1000",
+     "valid": "((s16(byte(0)*256+byte(1)))*0.4)/1000>=-13.1072 && ((s16(byte(0)*256+byte(1)))*0.4)/1000<=13.1068",
+     "decimals": 1,
+     "extra": true
+    },
+    {
+     "label": "Tensione sensore pedale acceleratore 1",
+     "unit": "V",
+     "did": "102A",
+     "formula": "((byte(0)*256+byte(1))/5)*0.001",
+     "valid": "(byte(0)*256+byte(1))/5<=13107",
+     "decimals": 3,
+     "extra": true
+    },
+    {
+     "label": "Tensione sensore pedale acceleratore 2",
+     "unit": "V",
+     "did": "102E",
+     "formula": "((s16(byte(0)*256+byte(1)))/5)*0.001",
+     "valid": "(s16(byte(0)*256+byte(1)))/5>=-6553.6 && (s16(byte(0)*256+byte(1)))/5<=6553.4",
+     "decimals": 3,
      "extra": true
     }
    ]
@@ -210654,6 +211209,50 @@
       "formula": "(byte(0))/10",
       "valid": "(byte(0))/10<=25.5",
       "decimals": 2,
+      "extra": true
+     }
+    ]
+   }
+  },
+  {
+   "brand": "Volvo",
+   "model": "XC60 (II)",
+   "ecu": {
+    "name": "Centralina [V1602]",
+    "address": "V1602",
+    "fuels": [
+     "diesel mild hybrid",
+     "elettrica",
+     "ibrida",
+     "mild hybrid",
+     "plug-in hybrid"
+    ],
+    "params": [
+     {
+      "label": "Corrente compressore clima",
+      "unit": "A",
+      "did": "0331",
+      "formula": "(byte(0))/2",
+      "valid": "(byte(0))/2<=127",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Temperatura ingresso riscaldatore alta tensione",
+      "unit": "°C",
+      "did": "032B",
+      "formula": "(byte(0)*256+byte(1))/100-40",
+      "valid": "(byte(0)*256+byte(1))/100-40>=-40 && (byte(0)*256+byte(1))/100-40<=615",
+      "decimals": 1,
+      "extra": true
+     },
+     {
+      "label": "Temperatura uscita riscaldatore alta tensione",
+      "unit": "°C",
+      "did": "032B",
+      "formula": "(byte(2)*256+byte(3))/100-40",
+      "valid": "(byte(2)*256+byte(3))/100-40>=-40 && (byte(2)*256+byte(3))/100-40<=615",
+      "decimals": 1,
       "extra": true
      }
     ]
